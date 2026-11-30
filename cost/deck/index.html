@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>請 4 個人，三個價 · 香港 / 深圳 / OPC</title>
+<style>
+  :root{
+    --paper:#f6f6f7; --ink:#22262f; --ink2:#5b6273; --ink3:#8a90a0;
+    --line:#e2e4ea; --card:#fff; --accent:#bf4520; --gold:#c9962e;
+    --sz:#5b7a8c; --ok:#1f7a4d; --okbg:#eaf5ef;
+    --warn:#a86500; --warnbg:#fdf3e3; --rec:#2d5f86; --recbg:#eaf0f6;
+    --fx:#6b3f96; --fxbg:#f3ecf9;
+  }
+  *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+  html,body{margin:0;height:100%;background:#0e1014;overflow:hidden}
+  body{font-family:-apple-system,"PingFang HK","Hiragino Sans GB",Helvetica,Arial,sans-serif;color:var(--ink)}
+
+  #wrap{position:fixed;inset:0;display:grid;place-items:center;background:#0e1014}
+  #stage{position:relative;width:1920px;height:1080px;background:var(--paper);
+         transform-origin:center center;box-shadow:0 30px 90px rgba(0,0,0,.5);overflow:hidden}
+
+  .slide{position:absolute;inset:0;padding:96px 120px 118px;opacity:0;visibility:hidden;
+         transition:opacity .45s ease, transform .55s cubic-bezier(.3,.8,.2,1);
+         transform:translateY(26px);display:flex;flex-direction:column}
+  .slide.on{opacity:1;visibility:visible;transform:none}
+
+  .kick{font-size:19px;letter-spacing:.42em;color:var(--accent);font-weight:800;text-transform:uppercase}
+  h1{font-size:96px;line-height:1.04;letter-spacing:-4px;margin:22px 0 0;font-weight:900}
+  h2{font-size:58px;line-height:1.1;letter-spacing:-2.4px;margin:14px 0 0;font-weight:900}
+  .sub{font-size:26px;color:var(--ink2);margin-top:22px;letter-spacing:.06em}
+
+  .cap{position:absolute;left:120px;right:120px;bottom:64px;font-size:21px;color:var(--ink3);
+       display:flex;align-items:baseline;gap:14px;line-height:1.5}
+  .cap b{color:var(--ink2);font-weight:750}
+  .cap .bar{width:44px;height:2px;background:var(--accent);flex:0 0 auto;transform:translateY(-6px)}
+
+  .lv{display:inline-block;font-size:15px;font-weight:800;padding:2px 10px;border-radius:6px;
+      letter-spacing:.04em;vertical-align:2px}
+  .lv-off{background:var(--okbg);color:var(--ok)}
+  .lv-rec{background:var(--recbg);color:var(--rec)}
+  .lv-est{background:var(--warnbg);color:var(--warn)}
+  .lv-fx{background:var(--fxbg);color:var(--fx)}
+
+  /* ── cover ── */
+  .cover .rule{width:120px;height:6px;background:var(--accent);margin-top:54px}
+  .teaser{position:absolute;right:118px;bottom:196px;display:flex;gap:54px;align-items:flex-end;height:540px}
+  .tb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .fill{width:92px;border-radius:10px 10px 0 0}
+  .tb span{margin-top:16px;font-size:20px;font-weight:800;color:var(--ink3);letter-spacing:.1em}
+  .tb .vv{margin:0 0 12px;font-size:21px;font-weight:900;color:var(--ink);letter-spacing:0}
+  .cover .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;
+               color:var(--ink3);font-size:20px}
+
+  /* ── 三欄 ── */
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:58px;flex:1;align-content:stretch}
+  .col{border-radius:22px;padding:42px 36px;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+  .col .share{margin-top:18px;font-size:19px;font-weight:800;letter-spacing:.02em}
+  .col.hk .share{color:var(--ink3)}
+  .col.sz .share{color:var(--rec)}
+  .col.opc .share{color:var(--gold)}
+  .col .foot2 .note{font-size:19px;opacity:.72;line-height:1.55}
+  .col .grade{margin-top:14px}
+  .col.hk{background:var(--card);border:1px solid var(--line)}
+  .col.sz{background:#f1f5f7;border:1px solid #cfd9e0}
+  .col.opc{background:var(--ink);color:#fff}
+  .col .who{font-size:17px;letter-spacing:.24em;font-weight:800;opacity:.5;text-transform:uppercase}
+  .col .city{font-size:34px;font-weight:900;letter-spacing:-1px;margin-top:4px}
+  .col .val{font-size:clamp(46px,4.1vw,58px);font-weight:900;letter-spacing:-3px;line-height:1.08;margin-top:38px}
+  .col.opc .val{color:var(--gold)}
+  .col .unit{font-size:19px;opacity:.6;margin-top:8px}
+  
+
+  /* ── bars ── */
+  .bars{margin-top:46px;display:grid;gap:44px;flex:1;align-content:center}
+  .brow{display:grid;grid-template-columns:230px 1fr 300px;gap:28px;align-items:center}
+  .blbl{font-size:25px;font-weight:800}
+  .btrack{height:46px;background:#e8eaef;border-radius:8px;overflow:hidden}
+  .bar{height:100%;border-radius:8px}
+  .bar.hk{width:100%;background:var(--ink)}
+  .bar.sz{width:61.5%;background:var(--sz)}
+  .bar.opc{width:.75%;min-width:9px;background:var(--accent)}
+  .bval{font-size:25px;font-weight:850;text-align:right;font-variant-numeric:tabular-nums}
+  .bval small{display:block;font-size:17px;color:var(--ink3);font-weight:700;margin-top:2px;letter-spacing:.04em}
+
+  /* ── donut ── */
+  .split{display:grid;grid-template-columns:520px 1fr;gap:70px;align-items:center;margin-top:30px;flex:1}
+  .donut{width:480px;height:480px;border-radius:50%;position:relative;margin:0 auto;
+         box-shadow:0 16px 46px rgba(34,38,47,.16)}
+  .donut:after{content:"";position:absolute;inset:30%;border-radius:50%;background:var(--paper)}
+  .donut .mid{position:absolute;inset:30%;display:grid;place-content:center;text-align:center;z-index:2}
+  .donut .mid .n{font-size:46px;font-weight:900;letter-spacing:-1.6px;line-height:1.1}
+  .donut .mid .t{font-size:16px;color:var(--ink3);margin-top:6px;letter-spacing:.1em}
+
+  .legend{display:grid;gap:18px}
+  .lg{display:grid;grid-template-columns:18px 1fr auto;gap:18px;align-items:center;
+      padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .lg:last-child{border-bottom:0}
+  .dot{width:18px;height:18px;border-radius:5px}
+  .lg .nm{font-size:25px;font-weight:700}
+  .lg .nm small{display:block;font-size:17px;font-weight:500;color:var(--ink3);margin-top:2px}
+  .lg .vl{font-size:25px;font-weight:850;font-variant-numeric:tabular-nums}
+
+  /* ── 深圳 stacked ── */
+  .stack{display:flex;height:120px;border-radius:14px;overflow:hidden;margin-top:14px;
+         border:1px solid var(--line);background:#fff}
+  .stack .a{width:78%;background:var(--sz);display:grid;place-content:center;color:#fff;
+            font-size:24px;font-weight:800;letter-spacing:.02em}
+  .stack .b{width:22%;background:var(--gold);display:grid;place-content:center;color:#fff;
+            font-size:24px;font-weight:850}
+  .stackkey{display:flex;gap:34px;margin-top:20px;font-size:19px;color:var(--ink2);flex-wrap:wrap}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+  .stat .k{font-size:17px;color:var(--ink3);font-weight:750;letter-spacing:.06em}
+  .stat .v{font-size:34px;font-weight:900;letter-spacing:-1.2px;margin-top:8px;font-variant-numeric:tabular-nums}
+  .stat.hl{background:var(--ink);border-color:var(--ink);color:#fff}
+  .stat.hl .v{color:var(--gold)}
+  .stat.hl .k{color:rgba(255,255,255,.55)}
+  .stack{max-width:1240px}
+  .stackkey i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px}
+
+  /* ── ratios ── */
+  .ratio2{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:56px;flex:1;align-content:center}
+  .rcard{border-radius:22px;padding:44px 42px;min-height:430px;display:flex;flex-direction:column}
+  .rcard.a{background:var(--card);border:1px solid var(--line)}
+  .rcard.b{background:var(--ink);color:#fff}
+  .rcard .t{font-size:19px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;opacity:.5}
+  .rcard .big{font-size:92px;font-weight:900;letter-spacing:-5px;line-height:1;margin-top:26px}
+  .rcard.b .big{color:var(--gold)}
+  .rcard .d{font-size:22px;opacity:.7;margin-top:auto;line-height:1.5}
+
+  /* ── 打和點 ── */
+  .clockwrap{margin-top:44px}
+  .clockrow{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:center;margin-bottom:30px}
+  .clockrow .n{font-size:23px;font-weight:800}
+  .track{position:relative;height:54px;background:#e8eaef;border-radius:9px;overflow:hidden}
+  .seg{position:absolute;top:0;bottom:0;border-radius:9px}
+  .ticks{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);pointer-events:none}
+  .ticks span{border-right:1px dashed rgba(34,38,47,.18)}
+  .ticks span:last-child{border-right:0}
+  .axis{display:grid;grid-template-columns:250px 1fr;gap:26px;margin-top:6px;font-size:16px;color:var(--ink3)}
+  .axis .h{display:flex;justify-content:space-between}
+
+  .bigline{margin-top:auto;display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+  .bigline .k{font-size:34px;font-weight:900;letter-spacing:-1px}
+  .bigline .v{font-size:64px;font-weight:900;letter-spacing:-2.5px;color:var(--accent)}
+
+  /* ── icons grid ── */
+  .igrid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:46px}
+  .icard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 28px 22px;
+         min-height:430px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+  .icard:after{content:attr(data-n);margin-top:auto;font-size:64px;font-weight:900;
+               letter-spacing:-3px;color:#e9ebf1;line-height:1}
+  .icard svg{width:44px;height:44px;stroke:var(--accent);fill:none;stroke-width:2.1;
+             stroke-linecap:round;stroke-linejoin:round}
+  .icard .h{font-size:25px;font-weight:850;letter-spacing:-.6px}
+  .icard .p{font-size:17px;color:var(--ink2);line-height:1.55}
+
+  /* ── 4 唔使 ── */
+  .four{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:46px;flex:1;align-content:center}
+  .fc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:38px 42px;
+      display:flex;align-items:center;gap:26px;min-height:215px}
+  .fc .no{font-size:24px;font-weight:900;color:var(--accent);letter-spacing:.08em;min-width:120px}
+  .fc .what{font-size:34px;font-weight:900;letter-spacing:-1px}
+  .fc .why{font-size:18px;color:var(--ink3);margin-left:auto;text-align:right;max-width:270px}
+
+  /* ── closing ── */
+  .close .q{font-size:72px;font-weight:900;line-height:1.22;letter-spacing:-2.6px;margin-top:auto}
+  .close .q em{font-style:normal;color:var(--accent)}
+  .close .small{font-size:21px;color:var(--ink2);margin-top:40px;line-height:1.65;max-width:1180px}
+
+  /* ── chrome ── */
+  #hud{position:absolute;left:120px;right:120px;bottom:20px;display:flex;align-items:center;
+       gap:20px;font-size:14px;color:var(--ink3);letter-spacing:.1em;z-index:5}
+  #prog{flex:1;height:2px;background:#e0e2e8;border-radius:2px;overflow:hidden}
+  #prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s ease}
+  #hud .n{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink2)}
+
+  body.nofx .slide{transition:none}
+
+  @media print{
+    html,body{background:#fff;overflow:visible}
+    #wrap{display:block;background:#fff}
+    #stage{transform:none !important;width:100%;height:auto;box-shadow:none}
+    .slide{position:relative;opacity:1 !important;visibility:visible !important;transform:none !important;
+           width:100%;height:1080px;page-break-after:always;break-after:page}
+    #hud{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+<!-- 1 ───────────────────────── -->
+<section class="slide cover">
+  <div class="kick">Cost comparison · 2026</div>
+  <h1>請 4 個人，<br>三個價</h1>
+  <div class="sub">香港 &nbsp;·&nbsp; 深圳 &nbsp;·&nbsp; OPC</div>
+  <div class="rule"></div>
+  <div style="font-size:25px;color:var(--ink2);margin-top:38px;line-height:1.75;max-width:660px">
+    香港同 OPC 差 <b style="color:var(--ink)">127–174 倍</b>。<br>但倍數買到嘅係產能，唔係 4 個人。
+  </div>
+  <div class="teaser">
+    <div class="tb"><div class="vv">106,050</div><div class="fill" style="height:470px;background:var(--ink)"></div><span>香港</span></div>
+    <div class="tb"><div class="vv">44.5–65.2K</div><div class="fill" style="height:290px;background:var(--sz)"></div><span>深圳</span></div>
+    <div class="tb"><div class="vv">582–792</div><div class="fill" style="height:6px;background:var(--accent)"></div><span>OPC</span></div>
+  </div>
+  <div class="foot">
+    <span>同一組職能：營銷 · 設計 · 剪片 · 文案</span>
+    <span>每月為單位</span>
+  </div>
+</section>
+
+<!-- 2 ───────────────────────── -->
+<section class="slide">
+  <div class="kick">01 · 三個價</div>
+  <h2>同一個工作量，三個價</h2>
+  <div class="three">
+    <div class="col hk">
+      <div class="head"><div class="who">香港 · 4 人</div><div class="city">請人做</div></div>
+      <div class="mid">
+        <div class="val">HK$106,050</div>
+        <div class="unit">每月（連 MPF）</div>
+        <div class="share">＝ 基準 100%</div>
+      </div>
+      <div class="foot2">
+        <div class="note">人工 101,000 ＋ MPF 5,050</div>
+        <div class="grade"><span class="lv lv-off">統計調查</span></div>
+      </div>
+    </div>
+    <div class="col sz">
+      <div class="head"><div class="who">深圳 · 4 人</div><div class="city">請人做</div></div>
+      <div class="mid">
+        <div class="val">HK$44,500–65,200</div>
+        <div class="unit">每月（連社保公積金）</div>
+        <div class="share">＝ 香港的 42–62%</div>
+      </div>
+      <div class="foot2">
+        <div class="note">RMB 40.8K–59.8K × 1.09</div>
+        <div class="grade"><span class="lv lv-est">⚠ 估算</span> <span class="lv lv-fx">匯率假設</span></div>
+      </div>
+    </div>
+    <div class="col opc">
+      <div class="head"><div class="who">OPC · 0 人</div><div class="city">唔請人</div></div>
+      <div class="mid">
+        <div class="val">HK$582–792</div>
+        <div class="unit">每月（另加一次性 234–312）</div>
+        <div class="share">＝ 香港的 0.7%</div>
+      </div>
+      <div class="foot2">
+        <div class="note">AI 執行，你驗收</div>
+        <div class="grade"><span class="lv lv-est">⚠ 估算</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="cap"><span class="bar"></span><span><b>圖說：</b>三條都係「每月總成本」，已包僱主附加；深圳用 1 RMB ≈ 1.09 HKD 折算，屬假設。</span></div>
+</section>
+
+<!-- 3 ───────────────────────── -->
+<section class="slide">
+  <div class="kick">02 · 比例</div>
+  <h2>同一條 bar，睇得到差距</h2>
+  <div class="bars">
+    <div class="brow">
+      <div class="blbl">香港 4 人</div>
+      <div class="btrack"><div class="bar hk"></div></div>
+      <div class="bval">HK$106,050<small>＝ 100%</small></div>
+    </div>
+    <div class="brow">
+      <div class="blbl">深圳 4 人</div>
+      <div class="btrack"><div class="bar sz"></div></div>
+      <div class="bval">HK$44,500–65,200<small>＝ 42–62%</small></div>
+    </div>
+    <div class="brow">
+      <div class="blbl">OPC</div>
+      <div class="btrack"><div class="bar opc"></div></div>
+      <div class="bval">HK$582–792<small>＝ 0.7%</small></div>
+    </div>
+  </div>
+  <div class="cap"><span class="bar"></span><span><b>圖說：</b>香港 = 100%。深圳佔 42–62%；OPC 佔 0.7%，所以條粗度睇唔到——呢個就係差距本身。</span></div>
+</section>
+
+<!-- 4 ───────────────────────── -->
+<section class="slide">
+  <div class="kick">03 · 香港</div>
+  <h2>101,000 係點砌出嚟</h2>
+  <div class="split">
+    <div>
+      <div class="donut" style="background:conic-gradient(
+        #22262f 0 27.72%, #5b7a8c 27.72% 51.49%, #c9962e 51.49% 75.25%, #bf4520 75.25% 100%)">
+        <div class="mid"><div class="n">101,000</div><div class="t">HK$ · 4 個職位</div></div>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="lg"><span class="dot" style="background:#22262f"></span><span class="nm">數碼營銷專員<small>選題 · 排期 · 發佈</small></span><span class="vl">28,000</span></div>
+      <div class="lg"><span class="dot" style="background:#5b7a8c"></span><span class="nm">平面設計師<small>封面 · 圖卡 · 版面</small></span><span class="vl">24,000</span></div>
+      <div class="lg"><span class="dot" style="background:#c9962e"></span><span class="nm">影片剪接師<small>口播剪成短片</small></span><span class="vl">24,000</span></div>
+      <div class="lg"><span class="dot" style="background:#bf4520"></span><span class="nm">文案 Copywriter<small>腳本 · 貼文 · 標題</small></span><span class="vl">25,000</span></div>
+    </div>
+  </div>
+  <div class="cap"><span class="bar"></span><span><b>圖說：</b>四個職位缺一個都出唔到貨；上面未計 MPF，實付 106,050。</span></div>
+</section>
+
+<!-- 5 ───────────────────────── -->
+<section class="slide">
+  <div class="kick">04 · 深圳</div>
+  <h2>人工之外，仲有一截</h2>
+  <div style="margin-top:34px;max-width:1240px;flex:1;display:flex;flex-direction:column;justify-content:center">
+    <div style="display:flex;align-items:baseline;gap:16px">
+      <div style="font-size:86px;font-weight:900;letter-spacing:-4px;line-height:1">RMB 40.8K–59.8K</div>
+      <span class="lv lv-est">⚠ 估算</span>
+    </div>
+    <div style="font-size:22px;color:var(--ink2);margin-top:10px">4 人小隊 · 每月總僱主成本</div>
+
+    <div class="stack">
+      <div class="a">人工 100%</div>
+      <div class="b">+20–30%</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">人工 · 4 人</div><div class="v">RMB 34K–46K</div></div>
+      <div class="stat"><div class="k">社保＋公積金</div><div class="v">RMB 6.8K–13.8K</div></div>
+      <div class="stat hl"><div class="k">每月總成本</div><div class="v">RMB 40.8K–59.8K</div></div>
+    </div>
+
+    <div class="stackkey">
+      <span><i style="background:#5b7a8c"></i>人工：招聘區間組合推算（非統計局中位數）</span>
+      <span><i style="background:#c9962e"></i>社保：內地一般水平，未逐市核實</span>
+    </div>
+  </div>
+  <div class="cap"><span class="bar"></span><span><b>圖說：</b>呢條數係「招聘區間 ＋ 20–30% 社保」推算出嚟，唔係統計局中位數；用途係量級，唔係報價。</span></div>
+</section>
+
+<!-- 6 ───────────────────────── -->
+<section class="slide">
+  <div class="kick">05 · 倍數</div>
+  <h2>兩個倍數，講完</h2>
+  <div class="ratio2">
+    <div class="rcard a">
+      <div class="t">香港 ÷ 深圳</div>
+      <div class="big">1.6–2.4×</div>
+      <div class="d">同一組職能，香港貴深圳一倍半到兩倍半。</div>
+    </div>
+    <div class="rcard b">
+      <div class="t">深圳 ÷ OPC</div>
+      <div class="big">56–112×</div>
+      <div class="d">深圳已經平，但同 OPC 仍然差兩個數量級。</div>
+    </div>
+  </div>
+  <div class="cap"><span class="bar"></span><span><b>圖說：</b>倍數用「每月總成本」計；用上限定或下限計，倍數會唔同，所以畀一個範圍。</span></div>
+</section>
+
+<!-- 7 ───────────────────────── -->
+<section class="slide">
+  <div class="kick">06 · 打和點</div>
+  <h2>OPC 一個月 ＝ 佢哋做幾耐</h2>
+  <div class="clockwrap">
+    <div class="clockrow">
+      <div class="n">香港 4 人</div>
+      <div class="track"><div class="seg" style="left:0;width:16.5%;background:var(--ink)"></div><div class="ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    </div>
+    <div class="axis"><span></span><div class="h"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8 小時</span></div></div>
+
+    <div class="clockrow" style="margin-top:34px">
+      <div class="n">深圳 4 人</div>
+      <div class="track"><div class="seg" style="left:20%;width:19.2%;background:var(--sz)"></div><div class="ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    </div>
+    <div class="axis"><span></span><div class="h"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8 小時</span></div></div>
+  </div>
+
+  <div style="font-size:23px;color:var(--ink2);margin-top:52px">OPC 每月 HK$582–792 ＝</div>
+  <div class="bigline" style="margin-top:14px">
+    <span class="k">香港小隊做</span><span class="v">58–79 分鐘</span>
+    <span class="k" style="margin-left:44px">深圳小隊做</span><span class="v" style="color:var(--sz)">1.6–3.1 小時</span>
+  </div>
+  <div style="display:flex;gap:22px;margin-top:58px">
+    <div class="stat" style="flex:1"><div class="k">一次性設置 234–312</div><div class="v" style="font-size:30px">＝ 香港 23–31 分鐘</div></div>
+    <div class="stat" style="flex:1"><div class="k">一次性設置 234–312</div><div class="v" style="font-size:30px">＝ 深圳 40–75 分鐘</div></div>
+  </div>
+  <div class="cap"><span class="bar"></span><span><b>圖說：</b>每條 bar ＝ 一個工作日（8 小時）；深色／藍色段就係 OPC 一個月費用等於佢哋做幾耐。</span></div>
+</section>
+
+<!-- 8 ───────────────────────── -->
+<section class="slide">
+  <div class="kick">07 · 誠實</div>
+  <h2>深圳平，但唔止人工</h2>
+  <div class="igrid">
+    <div class="icard" data-n="01">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+      <div class="h">社保基數</div>
+      <div class="p">20–30% 係一般水平，各市基數唔同，未逐市核實。</div>
+    </div>
+    <div class="icard" data-n="02">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+      <div class="h">跨境管理</div>
+      <div class="p">要有人盯、有人翻譯、有人處理時差。</div>
+    </div>
+    <div class="icard" data-n="03">
+      <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg>
+      <div class="h">稅務合規</div>
+      <div class="p">用邊個主體請、點報稅、勞動法規。</div>
+    </div>
+    <div class="icard" data-n="04">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M17 6l4 4M21 6l-4 4"/></svg>
+      <div class="h">招聘同流失</div>
+      <div class="p">請人要等，走人要再請；呢段時間條線停。</div>
+    </div>
+    <div class="icard" data-n="05">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/><path d="M8.5 11h5"/></svg>
+      <div class="h">質量監控</div>
+      <div class="p">遠程最難唔係做唔到，係你唔知做得好唔好。</div>
+    </div>
+  </div>
+  <div style="margin-top:34px;background:var(--card);border-left:6px solid var(--accent);
+              border-radius:0 14px 14px 0;padding:26px 34px;font-size:24px;color:var(--ink2)">
+    <b style="color:var(--ink)">所以：</b>深圳平香港一半，但你要管人、要等招聘、要承受流失。
+  </div>
+  <div class="cap"><span class="bar"></span><span><b>圖說：</b>呢五樣全部唔喺人工表入面；所以「深圳好平」係真，但唔等於「總成本好平」。</span></div>
+</section>
+
+<!-- 9 ───────────────────────── -->
+<section class="slide">
+  <div class="kick">08 · 賣點</div>
+  <h2>所以賣點唔可以係「平過請人」</h2>
+  <div class="four">
+    <div class="fc"><span class="no">01</span><span class="what">唔使請人</span><span class="why">唔使寫 JD、面試、試用期</span></div>
+    <div class="fc"><span class="no">02</span><span class="what">唔使管人</span><span class="why">唔使開會、追進度、處理情緒</span></div>
+    <div class="fc"><span class="no">03</span><span class="what">唔使等</span><span class="why">今日決定，今日開工</span></div>
+    <div class="fc"><span class="no">04</span><span class="what">唔使處理流失</span><span class="why">唔會辭職、唔會帶走客</span></div>
+  </div>
+  <div class="cap"><span class="bar"></span><span><b>圖說：</b>比價永遠有更便宜嘅人；比「唔使管」，就冇得比。</span></div>
+</section>
+
+<!-- 10 ───────────────────────── -->
+<section class="slide close">
+  <div class="kick">09 · 一句</div>
+  <div class="q">你唔想請人、唔想管人、唔想等，<br>但要有產出 —— <em>先係 OPC 嘅位置。</em></div>
+  <div class="small">
+    AI 產能大約等於 1–2 個全職，唔等於 4 個人；呢份簡報比嘅係成本，唔係產出。<br>
+    資料：深圳市統計局 · 廣東省統計局 · 招聘平台 2025-11 實見 · Nesta 香港薪酬調查 2026-10<br>
+    匯率 1 RMB ≈ 1.09 HKD（假設，非实时）
+  </div>
+  <div class="foot" style="margin-top:auto;display:flex;justify-content:space-between;color:var(--ink3);font-size:19px">
+    <span>AI Lion OPC · 成本對比</span><span>2026-11-30</span>
+  </div>
+</section>
+
+<div id="hud">
+  <span id="cnt" class="n">1 / 10</span>
+  <div id="prog"><i></i></div>
+  <span>← → 或 空白鍵</span>
+</div>
+
+</div></div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var hud=document.getElementById('hud');
+  var cnt=document.getElementById('cnt');
+  var prog=document.querySelector('#prog i');
+  var cur=-1;
+
+  function fit(){
+    var w=window.innerWidth, h=window.innerHeight;
+    var s=Math.min(w/1920,h/1080);
+    stage.style.transform='scale('+s+')';
+  }
+  window.addEventListener('resize',fit); fit();
+
+  function go(n,noHash){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    if(n===cur) return;
+    if(cur>-1) slides[cur].classList.remove('on');
+    slides[n].classList.add('on');
+    cur=n;
+    cnt.textContent=(n+1)+' / '+slides.length;
+    prog.style.width=((n)/(slides.length-1)*100)+'%';
+    if(!noHash){ try{history.replaceState(null,'','#'+(n+1));}catch(e){} }
+  }
+  function next(){ go(cur+1); }
+  function prev(){ go(cur-1); }
+
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'||k==='Enter'){ e.preventDefault(); next(); }
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){ e.preventDefault(); prev(); }
+    else if(k==='Home'){ e.preventDefault(); go(0); }
+    else if(k==='End'){ e.preventDefault(); go(slides.length-1); }
+  });
+
+  document.addEventListener('click',function(e){
+    if(e.target.closest('a')) return;
+    var x=e.clientX/window.innerWidth;
+    if(x<0.22) prev(); else next();
+  });
+
+  var sx=null;
+  document.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(sx===null) return;
+    var dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>50){ dx<0?next():prev(); }
+    sx=null;
+  },{passive:true});
+
+  slides.forEach(function(s){ s.classList.remove('on'); });
+
+  if(/[?&]plain/.test(location.search)) document.body.classList.add('nofx');
+
+  var start=1;
+  var m=location.hash.match(/#(\d+)/);
+  if(m) start=parseInt(m[1],10);
+  else{
+    var q=location.search.match(/[?&]at=(\d+)/);
+    if(q) start=parseInt(q[1],10);
+  }
+  go(Math.max(0,Math.min(slides.length,start))-1,true);
+  if(start>1) go(start-1,true);
+})();
+</script>
+</body>
+</html>

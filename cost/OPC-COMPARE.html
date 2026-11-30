@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>請 5 個人 vs 用 OPC</title>
+<style>
+  :root{
+    --ink:#1c1f26; --ink2:#5b6273; --ink3:#8f95a3;
+    --accent:#bf4520; --gold:#c9962e;
+    --line:#e4e6ec; --paper:#f7f7f8; --card:#fff;
+    --c1:#1c1f26; --c2:#bf4520; --c3:#c9962e; --c4:#5b7a8c; --c5:#9aa3b2;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font-family:-apple-system,"PingFang HK","Hiragino Sans GB",Helvetica,Arial,sans-serif;
+       font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  nav{position:sticky;top:0;z-index:10;background:rgba(247,247,248,.94);
+      backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+  nav .in{max-width:960px;margin:0 auto;padding:11px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:13.5px}
+  nav .brand{font-weight:800;letter-spacing:-.5px}
+  nav .brand span{color:var(--accent)}
+  nav a{color:var(--ink2);text-decoration:none;border-bottom:1.5px solid transparent}
+  nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px 100px}
+
+  /* hero */
+  .hero{padding:60px 0 30px;text-align:center;border-bottom:2px solid var(--ink)}
+  .kicker{font-size:11.5px;letter-spacing:4px;color:var(--accent);font-weight:800;text-transform:uppercase}
+  h1{font-size:clamp(28px,4.8vw,46px);line-height:1.12;letter-spacing:-1.8px;margin:14px 0 0;font-weight:850}
+
+  /* 兩個大數 */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+  @media(max-width:640px){.duo{grid-template-columns:1fr}}
+  .big{border-radius:18px;padding:28px 24px;text-align:center}
+  .big.a{background:var(--card);border:1px solid var(--line)}
+  .big.b{background:var(--ink);color:#fff}
+  .big .lbl{font-size:11.5px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800;opacity:.55}
+  .big .val{font-size:clamp(34px,6.2vw,58px);font-weight:900;letter-spacing:-3px;line-height:1.05;margin-top:8px;font-variant-numeric:tabular-nums}
+  .big.b .val{color:var(--gold)}
+  .big .per{font-size:14px;opacity:.6;margin-top:6px}
+  .big .note{font-size:12.5px;opacity:.55;margin-top:10px}
+
+  section{padding-top:60px}
+  h2{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink3);font-weight:800;
+     margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  h2:after{content:"";flex:1;height:1px;background:var(--line)}
+  h3{font-size:clamp(21px,3.2vw,28px);letter-spacing:-1px;margin:0 0 24px;font-weight:800}
+
+  /* ---- pie ---- */
+  .chartbox{display:flex;gap:44px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .pie{position:relative;flex:0 0 auto;border-radius:50%}
+  .pie.salary{width:clamp(220px,42vw,300px);height:clamp(220px,42vw,300px);
+    background:conic-gradient(
+      var(--c1) 0 106.6deg,
+      var(--c2) 106.6deg 182.4deg,
+      var(--c3) 182.4deg 258.2deg,
+      var(--c4) 258.2deg 324.5deg,
+      var(--c5) 324.5deg 360deg);
+    box-shadow:0 10px 34px rgba(28,31,38,.14)}
+  .pie.ratio{width:clamp(240px,46vw,330px);height:clamp(240px,46vw,330px);
+    background:conic-gradient(var(--accent) 0 5deg, var(--ink) 5deg 360deg);
+    box-shadow:0 10px 34px rgba(28,31,38,.14)}
+  .pie.ratio:after{
+    content:"";position:absolute;inset:19%;border-radius:50%;background:var(--paper)}
+  .pie .center{position:absolute;inset:19%;display:grid;place-content:center;text-align:center;z-index:2}
+  .pie .center .n{font-size:clamp(30px,6vw,46px);font-weight:900;letter-spacing:-2px;line-height:1;color:var(--accent)}
+  .pie .center .t{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);font-weight:800;margin-top:6px}
+  .pie .center .s{font-size:12.5px;color:var(--ink2);margin-top:8px;max-width:15ch;line-height:1.4}
+
+  .legend{display:grid;gap:10px;min-width:220px;flex:1}
+  .lg{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;font-size:14px}
+  .lg .dot{width:14px;height:14px;border-radius:4px}
+  .lg .nm{color:var(--ink)}
+  .lg .vl{font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lg .pc{font-size:12px;color:var(--ink3);margin-left:8px;font-weight:600}
+
+  .caption{font-size:13px;color:var(--ink3);text-align:center;margin-top:26px}
+
+  /* ---- hook ---- */
+  .hook{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+        padding:34px;display:flex;gap:30px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center}
+  .hook .num{font-size:clamp(52px,9vw,92px);font-weight:900;letter-spacing:-5px;color:var(--accent);line-height:1}
+  .hook .txt{font-size:clamp(16px,2.4vw,20px);line-height:1.6;max-width:32ch;text-align:left}
+  .hook .txt b{background:linear-gradient(transparent 62%, #f3e2dc 62%)}
+  @media(max-width:640px){.hook .txt{text-align:center}}
+
+  ul.plain{padding-left:22px;margin:10px 0 0}
+  ul.plain li{margin:8px 0;font-size:15px}
+  ul.plain b{color:var(--ink)}
+  .honest{background:#fdf3e3;border-left:4px solid #a86500;border-radius:0 12px 12px 0;
+          padding:16px 20px;font-size:14.5px;margin-top:20px}
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;
+         color:var(--ink3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  code{background:#eceef2;padding:1px 6px;border-radius:5px;font-size:12.5px}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <div class="brand">OPC <span>成本對比</span></div>
+  <a href="#top">比對</a>
+  <a href="#pie">月薪分佈</a>
+  <a href="#ratio">佔比</a>
+  <a href="#hook">打和點</a>
+  <a href="#honest">老實講</a>
+</div></nav>
+
+<div class="wrap">
+
+<div class="hero" id="top">
+  <div class="kicker">同一件事 · 兩種做法</div>
+  <h1>請 5 個人<br>定係用 OPC？</h1>
+
+  <div class="duo">
+    <div class="big a">
+      <div class="lbl">請 5 個人</div>
+      <div class="val">HK$152,000</div>
+      <div class="per">每月</div>
+      <div class="note">即每日約 HK$5,000</div>
+    </div>
+    <div class="big b">
+      <div class="lbl">用 OPC</div>
+      <div class="val">少過 HK$100</div>
+      <div class="per">每日</div>
+      <div class="note">全包</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 月薪分佈 ============ -->
+<section id="pie">
+  <h2>錢去邊</h2>
+  <h3>5 個人，每月 HK$152,000 點分</h3>
+
+  <div class="chartbox">
+    <div class="pie salary"></div>
+    <div class="legend">
+      <div class="lg"><span class="dot" style="background:var(--c1)"></span><span class="nm">營運／項目經理</span><span class="vl">45,000<span class="pc">30%</span></span></div>
+      <div class="lg"><span class="dot" style="background:var(--c2)"></span><span class="nm">技術／自動化</span><span class="vl">32,000<span class="pc">21%</span></span></div>
+      <div class="lg"><span class="dot" style="background:var(--c3)"></span><span class="nm">內容主管（剪片）</span><span class="vl">32,000<span class="pc">21%</span></span></div>
+      <div class="lg"><span class="dot" style="background:var(--c4)"></span><span class="nm">數碼營銷</span><span class="vl">28,000<span class="pc">18%</span></span></div>
+      <div class="lg"><span class="dot" style="background:var(--c5)"></span><span class="nm">兼職設計／文案</span><span class="vl">15,000<span class="pc">10%</span></span></div>
+    </div>
+  </div>
+  <div class="caption">呢五個人，覆蓋 17 個工種。</div>
+</section>
+
+<!-- ============ 佔比 ============ -->
+<section id="ratio">
+  <h2>佔比</h2>
+  <h3>你只需付真人約 1%</h3>
+
+  <div class="chartbox">
+    <div class="pie ratio">
+      <div class="center">
+        <div class="n">1.4%</div>
+        <div class="t">你只需付</div>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="lg"><span class="dot" style="background:var(--ink)"></span><span class="nm">請 5 個人</span><span class="vl">98.6%<span class="pc">你慳</span></span></div>
+      <div class="lg"><span class="dot" style="background:var(--accent)"></span><span class="nm">用 OPC</span><span class="vl">1.4%<span class="pc">你付</span></span></div>
+      <div style="font-size:13.5px;color:var(--ink2);margin-top:14px;line-height:1.6">
+        圓餅上嗰條金色細邊，就係你嘅成本。<br>
+        其餘全部係你唔使再付嘅人工。
+      </div>
+    </div>
+  </div>
+  <div class="caption">第一年、第二年、第三年，比例都一樣。</div>
+</section>
+
+<!-- ============ 打和點 ============ -->
+<section id="hook">
+  <h2>打和點</h2>
+  <h3>做幾日 = 用一年</h3>
+
+  <div class="hook">
+    <div class="num">5</div>
+    <div class="txt">你請呢 5 個人做 <b>5 個工作天</b>嘅錢，<br>已經等於用 OPC <b>一整年</b>。</div>
+  </div>
+</section>
+
+<!-- ============ 老實講 ============ -->
+<section id="honest">
+  <h2>老實講</h2>
+  <h3>OPC 唔會幫你做嘅四件事</h3>
+  <ul class="plain">
+    <li><b>唔會開會、談判、簽約</b> —— 對客、對供應商，仍然係你。</li>
+    <li><b>唔會外出拍攝</b> —— 實體活動、現場收音，要人。</li>
+    <li><b>唔會承擔責任</b> —— 出錯、法律、品牌風險，係你個名。</li>
+    <li><b>唔會自己驗收</b> —— 你仍然係老闆＋PM，要睇貨。</li>
+  </ul>
+  <div class="honest">
+    <b>所以誠實講法係：</b>OPC 唔係「請少 5 個人」，係<b>用約 1% 嘅錢買一個 5 人小隊嘅底盤</b>，你要補上判斷、對客、驗收。<br>
+    客戶如果連「睇貨」都唔想，OPC 幫唔到佢。
+  </div>
+</section>
+
+<footer>
+  <span>價格詳情面談 · <code>OPC-COMPARE.html</code></span>
+  <span>2026-11-23</span>
+</footer>
+
+</div>
+</body>
+</html>

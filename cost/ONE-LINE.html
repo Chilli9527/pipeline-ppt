@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一條內容生產線 · 人做 vs AI 做 · 成本對比</title>
+<style>
+  :root{
+    --ink:#22262f; --ink2:#5b6273; --ink3:#8a90a0;
+    --accent:#bf4520; --gold:#c9962e; --accent2:#e8ddd6;
+    --line:#e2e4ea; --paper:#f6f6f7; --card:#fff;
+    --ok:#1f7a4d; --okbg:#eaf5ef;
+    --warn:#a86500; --warnbg:#fdf3e3;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font-family:-apple-system,"PingFang HK","Hiragino Sans GB",Helvetica,Arial,sans-serif;
+       font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(246,246,247,.93);
+      backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+  nav .in{max-width:960px;margin:0 auto;padding:11px 24px;display:flex;gap:16px;
+          align-items:center;flex-wrap:wrap;font-size:13.5px}
+  nav .brand{font-weight:800;letter-spacing:-.5px}
+  nav .brand span{color:var(--accent)}
+  nav a{color:var(--ink2);text-decoration:none;border-bottom:1.5px solid transparent}
+  nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px 100px}
+
+  header.hero{padding:52px 0 30px;border-bottom:2px solid var(--ink)}
+  .kicker{font-size:11.5px;letter-spacing:3.5px;color:var(--accent);font-weight:700;text-transform:uppercase}
+  h1{font-size:clamp(27px,4.6vw,42px);line-height:1.15;margin:12px 0 10px;letter-spacing:-1.5px;font-weight:800}
+  .lede{font-size:17px;color:var(--ink2);max-width:60ch;margin:0}
+  .lede b{color:var(--ink)}
+
+  /* 兩個大數 */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+  @media(max-width:640px){.duo{grid-template-columns:1fr}}
+  .big{border-radius:16px;padding:24px 22px}
+  .big.a{background:var(--card);border:1px solid var(--line)}
+  .big.b{background:var(--ink);color:#fff}
+  .big .lbl{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;font-weight:800;opacity:.55}
+  .big .val{font-size:clamp(28px,5.4vw,44px);font-weight:900;letter-spacing:-2px;
+            line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+  .big.b .val{color:var(--gold)}
+  .big .per{font-size:13px;opacity:.62;margin-top:4px}
+  .big .note{font-size:12.5px;opacity:.6;margin-top:12px;line-height:1.55}
+
+  .premise{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;
+           padding:13px 18px;font-size:13.5px;margin-top:20px}
+  .premise b{color:var(--warn)}
+
+  /* 比例條 */
+  .bars{margin-top:26px;display:grid;gap:12px}
+  .bar-row{display:grid;grid-template-columns:150px 1fr 110px;gap:12px;align-items:center}
+  @media(max-width:620px){.bar-row{grid-template-columns:1fr;gap:4px}}
+  .bar-lbl{font-size:13px;font-weight:650;color:var(--ink2)}
+  .bar-track{height:20px;background:#eceef2;border-radius:5px;overflow:hidden}
+  .bar{height:100%;border-radius:5px}
+  .bar.human{width:100%;background:var(--ink)}
+  .bar.ai{width:0.7%;min-width:4px;background:var(--accent)}
+  .bar-val{font-size:13.5px;font-weight:750;text-align:right;font-variant-numeric:tabular-nums}
+  @media(max-width:620px){.bar-val{text-align:left}}
+  .barnote{font-size:12.5px;color:var(--ink3);margin-top:2px}
+
+  section{padding-top:52px}
+  h2{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink3);font-weight:700;
+     margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  h2:after{content:"";flex:1;height:1px;background:var(--line)}
+  h3{font-size:clamp(19px,3vw,24px);letter-spacing:-.7px;margin:0 0 14px;font-weight:780}
+  h4{font-size:14px;margin:26px 0 10px;font-weight:750;color:var(--ink2);
+     letter-spacing:.5px;text-transform:uppercase}
+
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);
+        border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:520px}
+  th{background:#f0f1f4;text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;
+     color:var(--ink2);padding:10px 12px;font-weight:700;border-bottom:1px solid var(--line)}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  td.n{font-weight:650}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .src{font-size:11px;color:var(--ink3)}
+  .est{color:var(--warn);font-weight:700;white-space:nowrap}
+  .srcok{color:var(--ok);font-weight:700}
+  tr.sum td{background:#f7f4f2;font-weight:750;border-top:2px solid var(--ink)}
+
+  .call{background:var(--accent2);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;
+        padding:14px 18px;font-size:13.5px;margin:16px 0}
+  .call b{color:var(--accent)}
+  .warnbox{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;
+           padding:14px 18px;font-size:13.5px;margin:16px 0}
+  .warnbox b{color:var(--warn)}
+  .okbox{background:var(--okbg);border-left:4px solid var(--ok);border-radius:0 10px 10px 0;
+         padding:14px 18px;font-size:13.5px;margin:16px 0}
+  .okbox b{color:var(--ok)}
+
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  @media(max-width:760px){.three{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 18px}
+  .box .n{font-size:11.5px;color:var(--ink3);letter-spacing:1px;text-transform:uppercase;font-weight:700}
+  .box .v{font-size:clamp(22px,3.6vw,29px);font-weight:850;letter-spacing:-1.2px;line-height:1.15;margin-top:4px;
+          font-variant-numeric:tabular-nums}
+  .box .d{font-size:12.5px;color:var(--ink2);margin-top:6px;line-height:1.55}
+
+  ul{margin:10px 0 0;padding-left:22px}
+  li{margin:7px 0;font-size:14px}
+  li b{color:var(--ink)}
+  .muted{color:var(--ink3);font-size:12.5px}
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);
+         font-size:12.5px;color:var(--ink3);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  code{background:#eceef2;padding:1px 6px;border-radius:5px;font-size:12.5px}
+  a.src-link{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(191,69,32,.35)}
+
+  /* 手機：表格改為可換行，唔使左右滑 */
+  @media(max-width:620px){
+    table{min-width:0;font-size:12px;table-layout:fixed}
+    th{font-size:10px;padding:8px 6px;letter-spacing:0}
+    td{padding:9px 6px}
+    td.num{white-space:normal}
+    .src{font-size:10px}
+    .est{white-space:normal}
+    .hide-mob{display:none}
+  }
+
+  @media print{
+    nav{display:none}
+    body{background:#fff}
+    section{padding-top:30px;page-break-inside:avoid}
+    .big.b{background:#22262f !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <div class="brand">AI Lion <span>OPC</span> · 成本對照</div>
+  <a href="#answer">答案</a>
+  <a href="#human">人工側</a>
+  <a href="#ai">AI 側</a>
+  <a href="#breakeven">打和點</a>
+  <a href="#honest">誠實段</a>
+  <a href="#source">來源</a>
+</div></nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">成本對比 · 2026</div>
+  <h1>一條內容生產線：人做 vs AI 做</h1>
+  <p class="lede">
+    講一次 → 出圖 → 文案 → 發佈五個平台。
+    同一個工作量，香港請 4 個職位要 <b>HK$101,000／月</b>；
+    用 AI 做，每月 <b>唔夠 HK$800</b>，另加一次性 HK$234–312。
+    <b>差 127–174 倍</b>——但呢個倍數買到嘅係「產能」，唔係「4 個人」。
+  </p>
+
+  <div class="duo" id="answer">
+    <div class="big a">
+      <div class="lbl">人做 · 4 個職位全職</div>
+      <div class="val">HK$101,000</div>
+      <div class="per">每月 · 中位數合計，未計 MPF</div>
+      <div class="note">連 MPF 實付 HK$106,050／月<br>一年 HK$1,272,600</div>
+    </div>
+    <div class="big b">
+      <div class="lbl">AI 做 · 一次性 + 每月</div>
+      <div class="val">HK$234–312</div>
+      <div class="per">一次性設置（API 儲值）</div>
+      <div class="note">之後每月營運 <b style="color:var(--gold)">HK$582–792</b><br>已含全部工具訂閱，屬估算</div>
+    </div>
+  </div>
+
+  <div class="premise">
+    <b>前提（唔講清就係誤導）：</b>
+    呢頁嘅「一條線」＝ 每月出 <b>20 條內容</b>，每條同時發 <b>5 個平台</b>（合共 100 個 post）。
+    換產量，數字要按比例改；換平台數，發佈工具費用會跳級。
+  </div>
+
+  <div class="bars">
+    <div class="bar-row">
+      <div class="bar-lbl">人做 · 每月</div>
+      <div class="bar-track"><div class="bar human"></div></div>
+      <div class="bar-val">HK$101,000</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl">AI 做 · 每月</div>
+      <div class="bar-track"><div class="bar ai"></div></div>
+      <div class="bar-val">HK$582–792</div>
+    </div>
+    <p class="barnote">條嘅闊度係按比例畫：AI 只佔 0.7%，所以幾乎睇唔到。呢個就係差距本身。</p>
+  </div>
+</header>
+
+<!-- ================= 人工側 ================= -->
+<section id="human">
+  <h2>人工側</h2>
+  <h3>一條內容生產線，最低人力組合 = 4 個職位</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr>
+      <th style="width:26%">職位</th>
+      <th style="width:15%;text-align:right"><span class="hide-mob">月薪</span>中位數</th>
+      <th style="width:22%">五成區間</th>
+      <th style="width:19%">喺條線做咩</th>
+      <th>數據</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="n">數碼營銷專員</td>
+        <td class="num">28,000</td>
+        <td>22,000–33,666</td>
+        <td>選題、排期、發佈、睇數</td>
+        <td class="src"><span class="srcok">✓</span> n=91</td>
+      </tr>
+      <tr>
+        <td class="n">平面設計師</td>
+        <td class="num">24,000</td>
+        <td>20,000–28,000</td>
+        <td>封面、圖卡、版面</td>
+        <td class="src"><span class="srcok">✓</span> n=1,513</td>
+      </tr>
+      <tr>
+        <td class="n">影片剪接師</td>
+        <td class="num">24,000</td>
+        <td>20,000–30,000</td>
+        <td>把口播剪成短片</td>
+        <td class="src"><span class="est">⚠ 估算</span></td>
+      </tr>
+      <tr>
+        <td class="n">文案 Copywriter</td>
+        <td class="num">25,000</td>
+        <td>20,000–30,000</td>
+        <td>腳本、貼文文案、標題</td>
+        <td class="src"><span class="srcok">✓</span> n=167</td>
+      </tr>
+      <tr class="sum">
+        <td>合計 4 人</td>
+        <td class="num">101,000</td>
+        <td>82,000–121,666</td>
+        <td colspan="2">未計 MPF</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted" style="margin-top:10px">
+    <span class="srcok">✓</span> 直接取自 Nesta 香港薪酬調查（2026 年 10 月更新）。
+    <span class="est">⚠</span> Nesta 未收錄「影片剪接師」，用鄰近職位加市場水平估算。
+  </p>
+
+  <div class="call">
+    <b>但呢 4 個係「全職專做一條線」。</b>
+    如果你公司本身有市場部，只係分一部分時間落呢條線，實際成本要按比例攤——例如每人 1/4 時間，就係 HK$25,250／月。
+    兩種數都列，你自己揀邊個對你情況合理。
+  </div>
+
+  <h4>同一條線，三種寫法</h4>
+  <div class="scroll">
+  <table>
+    <thead><tr>
+      <th style="width:34%">計法</th>
+      <th style="width:20%;text-align:right">每月</th>
+      <th style="width:22%;text-align:right">每年</th>
+      <th>幾時用</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="n">4 人全職專做一條線</td><td class="num">101,000</td><td class="num">1,212,000</td><td>公司只有一條線</td></tr>
+      <tr><td class="n">4 人各 1/4 時間</td><td class="num">25,250</td><td class="num">303,000</td><td>有市場部，多線並行</td></tr>
+      <tr><td class="n">請 1 個全能＋外判</td><td class="num">28,000–35,000</td><td class="num">33.6–42萬</td><td>一人多職，但會塞車</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="warnbox">
+    <b>上面全部未計：</b>MPF（5%）、強積金以外嘅勞保、電腦、軟件授權、座位租金、招聘費、離職再請嘅空窗期。
+    實付通常再高 15–25%。
+  </div>
+</section>
+
+<!-- ================= AI 側 ================= -->
+<section id="ai">
+  <h2>AI 側</h2>
+  <h3>一次性設置</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr>
+      <th style="width:32%">項目</th>
+      <th style="width:22%;text-align:right">一次性（HK$）</th>
+      <th>備註</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="n">DeepSeek API 首次儲值</td>
+        <td class="num">156</td>
+        <td>US$20，寫腳本／文案，可以用很久</td>
+      </tr>
+      <tr>
+        <td class="n">fal.ai 首次儲值（出圖）</td>
+        <td class="num">78–156</td>
+        <td>US$10–20，試機用</td>
+      </tr>
+      <tr>
+        <td class="n">全部帳號開立</td>
+        <td class="num">0</td>
+        <td>自己開，免費</td>
+      </tr>
+      <tr class="sum">
+        <td>合計</td>
+        <td class="num">234–312</td>
+        <td>另加你 1–2 個工作日設定時間</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted" style="margin-top:10px">
+    <span class="est">⚠ 估算</span>：API 儲值按官網定價換算（US$1 ≈ HK$7.8），實際以帳單為準。
+    設定時間唔計錢，但係真成本——你要睇教學、裝工具、試跑。
+  </p>
+
+  <h3 style="margin-top:34px">每月營運（按用量，全部屬估算）</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr>
+      <th style="width:30%">項目</th>
+      <th style="width:20%">官方價</th>
+      <th style="width:16%;text-align:right">每月（HK$）</th>
+      <th>用喺邊</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="n">DeepSeek API</td>
+        <td class="src">按 token</td>
+        <td class="num">40–120</td>
+        <td>20 條內容嘅腳本＋文案＋排程</td>
+      </tr>
+      <tr>
+        <td class="n">fal.ai（出圖）</td>
+        <td class="src">按張計</td>
+        <td class="num">20–150</td>
+        <td>每條 3–8 張圖，20 條 = 60–160 張</td>
+      </tr>
+      <tr>
+        <td class="n">剪片工具</td>
+        <td class="src">ChatCut US$25</td>
+        <td class="num">195</td>
+        <td>把口播剪成短片；有免費額可先試</td>
+      </tr>
+      <tr>
+        <td class="n">發佈工具</td>
+        <td class="src">Upload-Post US$24</td>
+        <td class="num">187</td>
+        <td>5 平台 × 20 條；免費版每月只得 10 post</td>
+      </tr>
+      <tr>
+        <td class="n">Zo Computer（定時自動）</td>
+        <td class="src">Basic US$18</td>
+        <td class="num">140</td>
+        <td>定時抓題、定時發佈；多條線可攤薄</td>
+      </tr>
+      <tr class="sum">
+        <td>合計</td>
+        <td></td>
+        <td class="num">582–792</td>
+        <td>年約 HK$7,000–9,500</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted" style="margin-top:10px">
+    <span class="est">⚠ 估算</span>：以上係「第一條線」要俾足全部訂閱。
+    如果你已經有工具，第二條線起只多出 API 用量，大約 <b>HK$250–450／月</b>。
+    唔用某項（例如唔剪片）就扣返嗰行。
+  </p>
+
+  <div class="call">
+    <b>點解差咁遠：</b>人工係「養住 4 個人」——唔理你有冇產出，月尾都要出糧；
+    AI 係「用幾多付幾多」——今個月唔出內容，就幾乎唔使錢。
+    一個係固定成本，一個係變動成本，呢個結構差異，比單價差異更大。
+  </div>
+</section>
+
+<!-- ================= 打和點 ================= -->
+<section id="breakeven">
+  <h2>打和點</h2>
+  <h3>幾時追平？答案：第一條片之前已經追平</h3>
+
+  <div class="three">
+    <div class="box">
+      <div class="n">一次性設置</div>
+      <div class="v">HK$234–312</div>
+      <div class="d">≈ 4 人小隊 <b>半個鐘</b>嘅薪金成本（HK$4,590／工作日 ÷ 8 小時）。即係設定費本身，唔夠一個鐘就賺返。</div>
+    </div>
+    <div class="box">
+      <div class="n">每月差額</div>
+      <div class="v">HK$100,208</div>
+      <div class="d">101,000 − 792（用上限計，最保守）。每月省約 HK$100,208，一年約 HK$120 萬；連 MPF 差額合共 HK$126 萬。</div>
+    </div>
+    <div class="box">
+      <div class="n">每年總差</div>
+      <div class="v">HK$126萬</div>
+      <div class="d">人做連 MPF 1,272,600／年；AI 約 7,300–9,800／年（含一次性攤分）。差額 ≈ HK$1.26M。</div>
+    </div>
+  </div>
+
+  <h4>用「每條內容」計，打和點更清楚</h4>
+  <div class="scroll">
+  <table>
+    <thead><tr>
+      <th style="width:28%"></th>
+      <th style="width:22%;text-align:right">人做</th>
+      <th style="width:22%;text-align:right">AI 做</th>
+      <th>備註</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="n">每條內容成本</td>
+        <td class="num">HK$5,050</td>
+        <td class="num">HK$35–40</td>
+        <td>以每月 20 條計；AI 已攤一次性設置</td>
+      </tr>
+      <tr>
+        <td class="n">每條所需時間</td>
+        <td class="num">3–5 個工作日</td>
+        <td class="num">30–90 分鐘</td>
+        <td class="est">⚠ 估算：人做含排隊、來回改；AI 含你驗收</td>
+      </tr>
+      <tr>
+        <td class="n">追平一次性設置費</td>
+        <td class="num" colspan="2" style="text-align:left"><b>第 1 條內容</b>（0.06 條已回本）</td>
+        <td>312 ÷ (5,050 − 35)</td>
+      </tr>
+      <tr>
+        <td class="n">每月出幾條先值得裝</td>
+        <td class="num" colspan="2" style="text-align:left"><b>1 條已值得</b></td>
+        <td>因為固定成本只有 HK$312</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="okbox">
+    <b>一句：</b>呢條線嘅打和點唔係「做幾多個月」，而係「開唔開始」。
+    一次性 HK$312，等於 4 人小隊半個鐘人工；你只要真係出到第 1 條內容，就已經追平設置費。
+    之後每個月，都係淨賺。
+  </div>
+</section>
+
+<!-- ================= 誠實段 ================= -->
+<section id="honest">
+  <h2>誠實段</h2>
+  <h3>AI 做唔到嘅 6 樣（呢啲仍然係你）</h3>
+  <ul>
+    <li><b>判斷</b> — 出咩題目、揀邊個角度、幾時出、幾時唔出。AI 可以給你 10 個選項，但揀邊個係你嘅責任。</li>
+    <li><b>對客</b> — 報價、談判、售後、投訴。客戶買嘅係你個人嘅信任，唔係一份文案。</li>
+    <li><b>責任</b> — 出錯、法律、版權、品牌風險，全部係你個名。AI 唔會幫你孭。</li>
+    <li><b>驗收</b> — 你仍然係 PM。AI 交貨你要睇、要改、要批。呢個係最大隱藏成本：你嘅時間。</li>
+    <li><b>現場</b> — 拍攝、活動、收音、燈光、真人互動。一條片可以由 AI 起草，但企喺鏡頭前嘅係你。</li>
+    <li><b>真實感</b> — 人情、突發、幽默、場合感。AI 寫得出「正確」，但寫唔出「啱你」。</li>
+  </ul>
+
+  <div class="warnbox">
+    <b>最重要一句：AI 嘅產能唔等於 4 個人。</b>
+    實際輸出大概等於 <b>1–2 個全職</b>，因為要 review、要來回、有 token 上限、有平台限制。
+    如果你用「等於 4 個人」去計投資回報，你會失望；用「等於 1–2 個人，但唔放假、可以並行、唔會辭職」去計，就合理。
+  </div>
+
+  <h4>咁點解仍然值得做？</h4>
+  <div class="scroll">
+  <table>
+    <thead><tr>
+      <th style="width:30%">角度</th>
+      <th style="width:35%">人做</th>
+      <th>AI 做</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="n">成本結構</td><td>固定（月薪，唔做都要俾）</td><td>變動（用幾多付幾多）</td></tr>
+      <tr><td class="n">擴產</td><td>要請人、要等、要教</td><td>改個數字，第二日就多一倍</td></tr>
+      <tr><td class="n">穩定性</td><td>會放假、會辭職、會情緒</td><td>24 小時，唔會辭職</td></tr>
+      <tr><td class="n">質素上限</td><td>高（有經驗嘅人）</td><td>中高（要你俾方向同驗收）</td></tr>
+      <tr><td class="n">出錯代價</td><td>較低（人會把關）</td><td>較高（會自信地錯，要你捉）</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ================= 來源 ================= -->
+<section id="source">
+  <h2>數據來源</h2>
+  <h3>點數出嚟</h3>
+  <ul>
+    <li>薪酬中位數、五成區間、樣本數：<a class="src-link" href="https://www.nesta.com.hk/zh-hk/salary-research/" target="_blank" rel="noopener">Nesta 香港薪酬調查</a>（2026 年 10 月更新，公開刊載香港專業人士資料統計）。</li>
+    <li>Nesta 未收錄「影片剪接師」：用鄰近職位加市場常見水平估算，已標 <span class="est">⚠</span>。</li>
+    <li>MPF：按香港法定僱主供款 5% 計算；4 個職位月薪均低於 $30,000 封頂線。</li>
+    <li>工具價格：DeepSeek、Zo Computer、Upload-Post、ChatCut、fal.ai 官網，2026 年 11 月查閱，全部屬估算。</li>
+    <li>匯率：US$1 ≈ HK$7.8。</li>
+  </ul>
+  <p class="muted">用途：量級比較。唔係招聘報價，亦唔係任何服務嘅收費承諾。實際數字以你自己嘅帳單同薪酬單為準。</p>
+</section>
+
+<footer>
+  <span>路徑：<code>~/.dsh/bot/workspace/decks/cost/ONE-LINE.html</code></span>
+  <span>更新 2026-11-30</span>
+</footer>
+
+</div>
+</body>
+</html>

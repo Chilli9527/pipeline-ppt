@@ -132,6 +132,37 @@
                 font-size:22px;font-weight:800;letter-spacing:-.2px}
   .rcard.b .years{border-top-color:rgba(255,255,255,.2)}
 
+  /* ── 時間對比 ── */
+  .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:52px;flex:1;align-content:center}
+  .tcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:44px 42px;display:flex;flex-direction:column}
+  .tcard.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tcard .k{font-size:19px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;opacity:.5}
+  .tcard .v{font-size:86px;font-weight:900;letter-spacing:-4px;line-height:1;margin-top:20px}
+  .tcard.dark .v{color:var(--gold)}
+  .tcard .s{font-size:21px;opacity:.65;margin-top:10px}
+  .barline{height:14px;background:#e8eaef;border-radius:7px;overflow:hidden;margin-top:32px}
+  .barline i{display:block;height:100%;border-radius:7px}
+  .tcard.dark .barline{background:rgba(255,255,255,.14)}
+  .tcard .u{font-size:21px;font-weight:750;margin-top:16px}
+  .moneystrip{margin-top:44px;background:var(--card);border-left:6px solid var(--accent);
+              border-radius:0 14px 14px 0;padding:24px 32px;font-size:23px;color:var(--ink2);line-height:1.6}
+  .moneystrip b{color:var(--ink)}
+
+  /* ── 兩邊成本 ── */
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;flex:1;align-content:stretch}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:42px 44px;
+          display:flex;flex-direction:column}
+  .panel h3{font-size:34px;margin:0 0 22px;letter-spacing:-1px}
+  .panel ul{list-style:none;padding:0;margin:0;display:grid;gap:24px}
+  .panel .pn{margin-top:auto;padding-top:22px;border-top:1px solid var(--line);
+             font-size:18px;color:var(--ink3);line-height:1.5}
+  .panel li{font-size:25px;color:var(--ink2);padding-left:28px;position:relative;line-height:1.45}
+  .panel li:before{content:"";position:absolute;left:0;top:12px;width:11px;height:11px;border-radius:3px;background:var(--accent)}
+  .panel.sz li:before{background:var(--sz)}
+  .takebar{margin-top:30px;background:var(--card);border-left:6px solid var(--ink);
+           border-radius:0 14px 14px 0;padding:24px 32px;font-size:25px;color:var(--ink2)}
+  .takebar b{color:var(--ink)}
+
   /* ── 打和點 ── */
   .clockwrap{margin-top:44px}
   .clockrow{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:center;margin-bottom:30px}
@@ -343,13 +374,13 @@
       <div class="t">OPC 平過香港</div>
       <div class="big">≈170 倍</div>
       <div class="d">實際 146–198 倍<br>HK$115,500 ÷ HK$582–792</div>
-      <div class="years">香港請 4 人做一個月<br>＝ OPC 做 12–17 年</div>
+      <div class="years">香港請 4 人一個月嘅錢<br>＝ 養 OPC 12–17 年</div>
     </div>
     <div class="rcard b">
       <div class="t">OPC 平過深圳</div>
       <div class="big">≈85 倍</div>
       <div class="d">實際 56–112 倍<br>HK$44,500–65,200 ÷ HK$582–792</div>
-      <div class="years">深圳請 4 人做一個月<br>＝ OPC 做 4.7–9.3 年</div>
+      <div class="years">深圳請 4 人一個月嘅錢<br>＝ 養 OPC 4.7–9.3 年</div>
     </div>
   </div>
   <div class="cap"><span class="bar"></span><span><b>圖說：</b>倍數＝對方每月總成本 ÷ OPC 每月成本；「年」用同一個月費推算，未計通脹同加價。</span></div>
@@ -357,70 +388,67 @@
 
 <!-- 7 ───────────────────────── -->
 <section class="slide">
-  <div class="kick">06 · 打和點</div>
-  <h2>OPC 一個月 ＝ 佢哋做幾耐</h2>
-  <div class="clockwrap">
-    <div class="clockrow">
-      <div class="n">香港 4 人</div>
-      <div class="track"><div class="seg" style="left:0;width:15%;background:var(--ink)"></div><div class="ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
-    </div>
-    <div class="axis"><span></span><div class="h"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8 小時</span></div></div>
+  <div class="kick">06 · 時間</div>
+  <h2>OPC 要做幾耐？唔使計人時</h2>
 
-    <div class="clockrow" style="margin-top:34px">
-      <div class="n">深圳 4 人</div>
-      <div class="track"><div class="seg" style="left:20%;width:19.2%;background:var(--sz)"></div><div class="ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+  <div class="tgrid">
+    <div class="tcard">
+      <div class="k">人做 · 香港／深圳一樣</div>
+      <div class="v">704 人時</div>
+      <div class="s">4 人 × 22 工作日 × 8 小時</div>
+      <div class="barline"><i style="width:100%;background:var(--ink)"></i></div>
+      <div class="u">要 4 個人一路做足一個月</div>
     </div>
-    <div class="axis"><span></span><div class="h"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8 小時</span></div></div>
+    <div class="tcard dark">
+      <div class="k">OPC</div>
+      <div class="v">0 人時</div>
+      <div class="s">系統自己跑，唔使請人坐喺度</div>
+      <div class="barline"><i style="width:0.6%;background:var(--gold)"></i></div>
+      <div class="u">你只出 2–4 小時：落指令 ＋ 驗收</div>
+    </div>
   </div>
 
-  <div style="font-size:23px;color:var(--ink2);margin-top:52px">OPC 每月 HK$582–792 ＝</div>
-  <div class="bigline" style="margin-top:14px">
-    <span class="k">香港小隊做</span><span class="v">53–72 分鐘</span>
-    <span class="k" style="margin-left:44px">深圳小隊做</span><span class="v" style="color:var(--sz)">1.6–3.1 小時</span>
+  <div class="moneystrip">
+    <b>錢嘅換算（唔係 OPC 要 53 分鐘）：</b>
+    OPC 一個月 HK$582–792 ＝ 香港小隊做 <b>53–72 分鐘</b>嘅人工；深圳小隊 <b>1.6–3.1 小時</b>。一次性設置 234–312 更短。
   </div>
-  <div style="display:flex;gap:22px;margin-top:58px">
-    <div class="stat" style="flex:1"><div class="k">一次性設置 234–312</div><div class="v" style="font-size:30px">＝ 香港 21–29 分鐘</div></div>
-    <div class="stat" style="flex:1"><div class="k">一次性設置 234–312</div><div class="v" style="font-size:30px">＝ 深圳 38–74 分鐘</div></div>
-  </div>
-  <div class="cap"><span class="bar"></span><span><b>圖說：</b>每條 bar ＝ 一個工作日（8 小時）；深色／藍色段就係 OPC 一個月費用等於佢哋做幾耐。</span></div>
+
+  <div class="cap"><span class="bar"></span><span><b>圖說：</b>人時＝4 人 × 176 小時；OPC 唔使一個人一路做，系統背景跑，你嘅時間用喺落指令同驗收。條 bar 幾乎睇唔到係正常（0.6%）。</span></div>
 </section>
 
 <!-- 8 ───────────────────────── -->
 <section class="slide">
   <div class="kick">07 · 誠實</div>
-  <h2>深圳平，但唔止人工</h2>
-  <div class="igrid">
-    <div class="icard" data-n="01">
-      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
-      <div class="h">社保基數</div>
-      <div class="p">20–30% 係一般水平，各市基數唔同，未逐市核實。</div>
+  <h2>兩邊都唔止人工</h2>
+
+  <div class="twocol">
+    <div class="panel">
+      <h3>香港</h3>
+      <ul>
+        <li>MPF 5%（已計入 115,500）</li>
+        <li>租金、座位、水電</li>
+        <li>電腦、軟件授權</li>
+        <li>招聘費、請人空窗、流失</li>
+        <li>管理時間：開會、review、追進度</li>
+      </ul>
+      <div class="pn">115,500 只含人工＋MPF，以上全部未計。</div>
     </div>
-    <div class="icard" data-n="02">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-      <div class="h">跨境管理</div>
-      <div class="p">要有人盯、有人翻譯、有人處理時差。</div>
-    </div>
-    <div class="icard" data-n="03">
-      <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg>
-      <div class="h">稅務合規</div>
-      <div class="p">用邊個主體請、點報稅、勞動法規。</div>
-    </div>
-    <div class="icard" data-n="04">
-      <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M17 6l4 4M21 6l-4 4"/></svg>
-      <div class="h">招聘同流失</div>
-      <div class="p">請人要等，走人要再請；呢段時間條線停。</div>
-    </div>
-    <div class="icard" data-n="05">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/><path d="M8.5 11h5"/></svg>
-      <div class="h">質量監控</div>
-      <div class="p">遠程最難唔係做唔到，係你唔知做得好唔好。</div>
+    <div class="panel sz">
+      <h3>深圳</h3>
+      <ul>
+        <li>社保＋公積金（已加 20–30%）</li>
+        <li>跨境管理：時差、翻譯、盯人</li>
+        <li>稅務、勞動合同法規</li>
+        <li>招聘週期、流失、再請</li>
+        <li>質量監控：遠程睇唔到</li>
+      </ul>
+      <div class="pn">44,500–65,200 已含社保；以上係社保以外。</div>
     </div>
   </div>
-  <div style="margin-top:34px;background:var(--card);border-left:6px solid var(--accent);
-              border-radius:0 14px 14px 0;padding:26px 34px;font-size:24px;color:var(--ink2)">
-    <b style="color:var(--ink)">所以：</b>深圳平香港一半，但你要管人、要等招聘、要承受流失。
-  </div>
-  <div class="cap"><span class="bar"></span><span><b>圖說：</b>呢五樣全部唔喺人工表入面；所以「深圳好平」係真，但唔等於「總成本好平」。</span></div>
+
+  <div class="takebar"><b>所以：</b>兩邊都唔係「淨係人工」。香港貴在月薪，深圳貴在管理。</div>
+
+  <div class="cap"><span class="bar"></span><span><b>圖說：</b>115,500 只含人工＋MPF，未計租金、軟件、招聘；深圳 44,500–65,200 已含社保，未計跨境管理同稅務成本。</span></div>
 </section>
 
 <!-- 9 ───────────────────────── -->

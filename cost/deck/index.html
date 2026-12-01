@@ -43,7 +43,12 @@
   .lv-fx{background:var(--fxbg);color:var(--fx)}
 
   /* ── cover ── */
-  .cover .rule{width:120px;height:6px;background:var(--accent);margin-top:54px}
+  .cover .rule{width:120px;height:6px;background:var(--accent);margin-top:40px}
+  .opcdef{margin-top:26px;background:var(--ink);color:#fff;border-radius:16px;
+          padding:24px 30px;max-width:700px;box-shadow:0 14px 34px rgba(34,38,47,.18)}
+  .opcdef .eq2{font-size:36px;font-weight:900;letter-spacing:-1.2px;line-height:1.25}
+  .opcdef .eq2 b{color:var(--gold)}
+  .opcdef .cn{font-size:22px;opacity:.72;margin-top:6px}
   .teaser{position:absolute;right:118px;bottom:196px;display:flex;gap:54px;align-items:flex-end;height:540px}
   .tb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
   .fill{width:92px;border-radius:10px 10px 0 0}
@@ -153,11 +158,12 @@
 
   /* ── ratios ── */
   .ratio2{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:56px;flex:1;align-content:center}
-  .rcard{border-radius:22px;padding:44px 42px;min-height:430px;display:flex;flex-direction:column}
-  .rcard.a{background:var(--card);border:1px solid var(--line)}
+  .rcard{border-radius:22px;padding:40px 42px;min-height:460px;display:flex;flex-direction:column}
+  .rcard.a{background:var(--card);border:2px solid var(--accent)}
   .rcard.b{background:var(--ink);color:#fff}
   .rcard .t{font-size:19px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;opacity:.5}
-  .rcard .big{font-size:92px;font-weight:900;letter-spacing:-5px;line-height:1;margin-top:26px}
+  .rcard .big{font-size:118px;font-weight:900;letter-spacing:-6px;line-height:1;margin-top:24px}
+  .rcard.a .big{color:var(--accent)}
   .rcard.b .big{color:var(--gold)}
   .rcard .d{font-size:22px;opacity:.7;margin-top:auto;line-height:1.6}
   .rcard .years{margin-top:26px;padding-top:20px;border-top:1px solid rgba(34,38,47,.14);
@@ -277,13 +283,17 @@
   <h1>請 4 個人，<br>三個價</h1>
   <div class="sub">香港 &nbsp;·&nbsp; 深圳 &nbsp;·&nbsp; OPC</div>
   <div class="rule"></div>
-  <div style="font-size:25px;color:var(--ink2);margin-top:38px;line-height:1.75;max-width:660px">
-    香港同 OPC 差 <b style="color:var(--ink)">146–198 倍</b>。<br>但倍數買到嘅係產能，唔係 4 個人。
+  <div class="opcdef">
+    <div class="eq2">OPC ＝ <b>One Person Company</b></div>
+    <div class="cn">一人公司：一個人，用一隊 AI 員工，做以前一隊人嘅事。</div>
+  </div>
+  <div style="font-size:23px;color:var(--ink2);margin-top:26px;line-height:1.7;max-width:660px">
+    香港同 OPC 差 <b style="color:var(--accent)">146–198 倍</b>；時間差 <b style="color:var(--accent)">99%</b>。
   </div>
   <div class="teaser">
     <div class="tb"><div class="vv">115,500</div><div class="fill" style="height:470px;background:var(--ink)"></div><span>香港</span></div>
     <div class="tb"><div class="vv">44.5–65.2K</div><div class="fill" style="height:290px;background:var(--sz)"></div><span>深圳</span></div>
-    <div class="tb"><div class="vv">582–792</div><div class="fill" style="height:6px;background:var(--accent)"></div><span>OPC</span></div>
+    <div class="tb"><div class="vv" style="color:var(--accent)">582–792</div><div class="fill" style="height:8px;background:var(--accent);box-shadow:0 0 0 2px rgba(191,69,32,.3),0 0 16px rgba(191,69,32,.5)"></div><span style="color:var(--accent)">OPC</span></div>
   </div>
   <div class="foot">
     <span>同一組職能：市場推廣 · 設計 · 媒體 · 營運</span>
@@ -294,8 +304,8 @@
 <!-- 2 ───────────────────────── -->
 <section class="slide">
   <div class="kick">01 · OPC 係咩</div>
-  <h2>OPC ＝ One Person Company ＝ 一人公司</h2>
-  <p class="lead2">一個人，用一隊 <b>AI 員工</b>，做以前一隊人嘅事。</p>
+  <h2>一個人，做以前一隊人嘅事</h2>
+  <p class="lead2">你出判斷，<b>AI 出執行</b>。公司結構唔同咗，成本同時間就跟住變。</p>
 
   <div class="bene">
     <div class="b hl">

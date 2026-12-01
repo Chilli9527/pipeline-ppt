@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>請 5 個人 vs 用 OPC</title>
+<title>請 4 個人 vs 用 OPC</title>
 <style>
   :root{
     --ink:#1c1f26; --ink2:#5b6273; --ink3:#8f95a3;
@@ -53,14 +53,13 @@
   .pie{position:relative;flex:0 0 auto;border-radius:50%}
   .pie.salary{width:clamp(220px,42vw,300px);height:clamp(220px,42vw,300px);
     background:conic-gradient(
-      var(--c1) 0 106.6deg,
-      var(--c2) 106.6deg 182.4deg,
-      var(--c3) 182.4deg 258.2deg,
-      var(--c4) 258.2deg 324.5deg,
-      var(--c5) 324.5deg 360deg);
+      var(--c1) 0 98.2deg,
+      var(--c2) 98.2deg 196.4deg,
+      var(--c3) 196.4deg 274.9deg,
+      var(--c4) 274.9deg 360deg);
     box-shadow:0 10px 34px rgba(28,31,38,.14)}
   .pie.ratio{width:clamp(240px,46vw,330px);height:clamp(240px,46vw,330px);
-    background:conic-gradient(var(--accent) 0 5deg, var(--ink) 5deg 360deg);
+    background:conic-gradient(var(--accent) 0 2.5deg, var(--ink) 2.5deg 360deg);
     box-shadow:0 10px 34px rgba(28,31,38,.14)}
   .pie.ratio:after{
     content:"";position:absolute;inset:19%;border-radius:50%;background:var(--paper)}
@@ -111,20 +110,20 @@
 
 <div class="hero" id="top">
   <div class="kicker">同一件事 · 兩種做法</div>
-  <h1>請 5 個人<br>定係用 OPC？</h1>
+  <h1>請 4 個人<br>定係用 OPC？</h1>
 
   <div class="duo">
     <div class="big a">
-      <div class="lbl">請 5 個人</div>
-      <div class="val">HK$152,000</div>
-      <div class="per">每月</div>
-      <div class="note">即每日約 HK$5,000</div>
+      <div class="lbl">請 4 個人</div>
+      <div class="val">HK$115,500</div>
+      <div class="per">每月（連 MPF）</div>
+      <div class="note">人工 110,000 · 即每日約 HK$5,250</div>
     </div>
     <div class="big b">
       <div class="lbl">用 OPC</div>
-      <div class="val">少過 HK$100</div>
+      <div class="val">HK$19–26</div>
       <div class="per">每日</div>
-      <div class="note">全包</div>
+      <div class="note">工具全包 · 未計你驗收時間</div>
     </div>
   </div>
 </div>
@@ -132,38 +131,37 @@
 <!-- ============ 月薪分佈 ============ -->
 <section id="pie">
   <h2>錢去邊</h2>
-  <h3>5 個人，每月 HK$152,000 點分</h3>
+  <h3>4 個職能，每月 HK$110,000 點分</h3>
 
   <div class="chartbox">
     <div class="pie salary"></div>
     <div class="legend">
-      <div class="lg"><span class="dot" style="background:var(--c1)"></span><span class="nm">營運／項目經理</span><span class="vl">45,000<span class="pc">30%</span></span></div>
-      <div class="lg"><span class="dot" style="background:var(--c2)"></span><span class="nm">技術／自動化</span><span class="vl">32,000<span class="pc">21%</span></span></div>
-      <div class="lg"><span class="dot" style="background:var(--c3)"></span><span class="nm">內容主管（剪片）</span><span class="vl">32,000<span class="pc">21%</span></span></div>
-      <div class="lg"><span class="dot" style="background:var(--c4)"></span><span class="nm">數碼營銷</span><span class="vl">28,000<span class="pc">18%</span></span></div>
-      <div class="lg"><span class="dot" style="background:var(--c5)"></span><span class="nm">兼職設計／文案</span><span class="vl">15,000<span class="pc">10%</span></span></div>
+      <div class="lg"><span class="dot" style="background:var(--c1)"></span><span class="nm">市場推廣及傳訊</span><span class="vl">30,000<span class="pc">27%</span></span></div>
+      <div class="lg"><span class="dot" style="background:var(--c2)"></span><span class="nm">設計及創意</span><span class="vl">30,000<span class="pc">27%</span></span></div>
+      <div class="lg"><span class="dot" style="background:var(--c3)"></span><span class="nm">媒體及出版</span><span class="vl">24,000<span class="pc">22%</span></span></div>
+      <div class="lg"><span class="dot" style="background:var(--c4)"></span><span class="nm">營運</span><span class="vl">26,000<span class="pc">24%</span></span></div>
     </div>
   </div>
-  <div class="caption">呢五個人，覆蓋 17 個工種。</div>
+  <div class="caption">四個職能，覆蓋一條完整內容生產線。</div>
 </section>
 
 <!-- ============ 佔比 ============ -->
 <section id="ratio">
   <h2>佔比</h2>
-  <h3>你只需付真人約 1%</h3>
+  <h3>你只需付真人約 0.6%</h3>
 
   <div class="chartbox">
     <div class="pie ratio">
       <div class="center">
-        <div class="n">1.4%</div>
+        <div class="n">0.6%</div>
         <div class="t">你只需付</div>
       </div>
     </div>
     <div class="legend">
-      <div class="lg"><span class="dot" style="background:var(--ink)"></span><span class="nm">請 5 個人</span><span class="vl">98.6%<span class="pc">你慳</span></span></div>
-      <div class="lg"><span class="dot" style="background:var(--accent)"></span><span class="nm">用 OPC</span><span class="vl">1.4%<span class="pc">你付</span></span></div>
+      <div class="lg"><span class="dot" style="background:var(--ink)"></span><span class="nm">請 4 個人</span><span class="vl">99.4%<span class="pc">你慳</span></span></div>
+      <div class="lg"><span class="dot" style="background:var(--accent)"></span><span class="nm">用 OPC</span><span class="vl">0.5–0.7%<span class="pc">你付</span></span></div>
       <div style="font-size:13.5px;color:var(--ink2);margin-top:14px;line-height:1.6">
-        圓餅上嗰條金色細邊，就係你嘅成本。<br>
+        圓餅上嗰條金色細邊（0.5–0.7%），就係你嘅工具成本。<br>
         其餘全部係你唔使再付嘅人工。
       </div>
     </div>
@@ -177,8 +175,8 @@
   <h3>做幾日 = 用一年</h3>
 
   <div class="hook">
-    <div class="num">5</div>
-    <div class="txt">你請呢 5 個人做 <b>5 個工作天</b>嘅錢，<br>已經等於用 OPC <b>一整年</b>。</div>
+    <div class="num">2</div>
+    <div class="txt">你請呢 4 個人做 <b>2 個工作天</b>嘅錢，<br>已經多過用 OPC <b>一整年</b>。</div>
   </div>
 </section>
 
@@ -193,13 +191,13 @@
     <li><b>唔會自己驗收</b> —— 你仍然係老闆＋PM，要睇貨。</li>
   </ul>
   <div class="honest">
-    <b>所以誠實講法係：</b>OPC 唔係「請少 5 個人」，係<b>用約 1% 嘅錢買一個 5 人小隊嘅底盤</b>，你要補上判斷、對客、驗收。<br>
+    <b>所以誠實講法係：</b>OPC 唔係「請少 4 個人」，係<b>用約 1% 嘅錢買一個 4 人小隊嘅底盤</b>，你要補上判斷、對客、驗收。<br>
     客戶如果連「睇貨」都唔想，OPC 幫唔到佢。
   </div>
 </section>
 
 <footer>
-  <span>價格詳情面談 · <code>OPC-COMPARE.html</code></span>
+  <span>價格詳情面談 · <code>OPC-COMPARE.html</code><br>香港：Nesta 職能大類中位數（2026-10）＋MPF 5%；其餘職能 Nesta 未單獨收錄，唔計入對比。OPC：官網工具費（2026-11 查閱），屬估算。</span>
   <span>2026-11-23</span>
 </footer>
 

@@ -17,8 +17,8 @@
   body{font-family:-apple-system,"PingFang HK","Hiragino Sans GB",Helvetica,Arial,sans-serif;color:var(--ink)}
 
   #wrap{position:fixed;inset:0;overflow:hidden;background:var(--paper)}
-  #stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;background:var(--paper);
-         transform-origin:center center;overflow:hidden}
+  #stage{position:fixed;left:0;top:0;width:1920px;height:1080px;background:var(--paper);
+         transform-origin:0 0;overflow:hidden}
 
   .slide{position:absolute;inset:0;padding:96px 120px 118px;opacity:0;visibility:hidden;
          transition:opacity .45s ease, transform .55s cubic-bezier(.3,.8,.2,1);
@@ -184,7 +184,7 @@
   @media print{
     html,body{background:#fff;overflow:visible}
     #wrap{display:block;background:#fff}
-    #stage{position:static;left:auto;top:auto;transform:none !important;width:100%;height:auto}
+    #stage{position:static;transform:none !important;width:100%;height:auto}
     .slide{position:relative;opacity:1 !important;visibility:visible !important;transform:none !important;
            width:100%;height:1080px;page-break-after:always;break-after:page}
     #hud{display:none}
@@ -201,15 +201,15 @@
   <div class="sub">香港 &nbsp;·&nbsp; 深圳 &nbsp;·&nbsp; OPC</div>
   <div class="rule"></div>
   <div style="font-size:25px;color:var(--ink2);margin-top:38px;line-height:1.75;max-width:660px">
-    香港同 OPC 差 <b style="color:var(--ink)">127–174 倍</b>。<br>但倍數買到嘅係產能，唔係 4 個人。
+    香港同 OPC 差 <b style="color:var(--ink)">146–198 倍</b>。<br>但倍數買到嘅係產能，唔係 4 個人。
   </div>
   <div class="teaser">
-    <div class="tb"><div class="vv">106,050</div><div class="fill" style="height:470px;background:var(--ink)"></div><span>香港</span></div>
+    <div class="tb"><div class="vv">115,500</div><div class="fill" style="height:470px;background:var(--ink)"></div><span>香港</span></div>
     <div class="tb"><div class="vv">44.5–65.2K</div><div class="fill" style="height:290px;background:var(--sz)"></div><span>深圳</span></div>
     <div class="tb"><div class="vv">582–792</div><div class="fill" style="height:6px;background:var(--accent)"></div><span>OPC</span></div>
   </div>
   <div class="foot">
-    <span>同一組職能：營銷 · 設計 · 剪片 · 文案</span>
+    <span>同一組職能：市場推廣 · 設計 · 媒體 · 營運</span>
     <span>每月為單位</span>
   </div>
 </section>
@@ -222,12 +222,12 @@
     <div class="col hk">
       <div class="head"><div class="who">香港 · 4 人</div><div class="city">請人做</div></div>
       <div class="mid">
-        <div class="val">HK$106,050</div>
+        <div class="val">HK$115,500</div>
         <div class="unit">每月（連 MPF）</div>
         <div class="share">＝ 基準 100%</div>
       </div>
       <div class="foot2">
-        <div class="note">人工 101,000 ＋ MPF 5,050</div>
+        <div class="note">人工 110,000 ＋ MPF 5,500</div>
         <div class="grade"><span class="lv lv-off">統計調查</span></div>
       </div>
     </div>
@@ -236,7 +236,7 @@
       <div class="mid">
         <div class="val">HK$44,500–65,200</div>
         <div class="unit">每月（連社保公積金）</div>
-        <div class="share">＝ 香港的 42–62%</div>
+        <div class="share">＝ 香港的 38–56%</div>
       </div>
       <div class="foot2">
         <div class="note">RMB 40.8K–59.8K × 1.09</div>
@@ -248,7 +248,7 @@
       <div class="mid">
         <div class="val">HK$582–792</div>
         <div class="unit">每月（另加一次性 234–312）</div>
-        <div class="share">＝ 香港的 0.7%</div>
+        <div class="share">＝ 香港的 0.5–0.7%</div>
       </div>
       <div class="foot2">
         <div class="note">AI 執行，你驗收</div>
@@ -267,41 +267,41 @@
     <div class="brow">
       <div class="blbl">香港 4 人</div>
       <div class="btrack"><div class="bar hk"></div></div>
-      <div class="bval">HK$106,050<small>＝ 100%</small></div>
+      <div class="bval">HK$115,500<small>＝ 100%</small></div>
     </div>
     <div class="brow">
       <div class="blbl">深圳 4 人</div>
       <div class="btrack"><div class="bar sz"></div></div>
-      <div class="bval">HK$44,500–65,200<small>＝ 42–62%</small></div>
+      <div class="bval">HK$44,500–65,200<small>＝ 38–56%</small></div>
     </div>
     <div class="brow">
       <div class="blbl">OPC</div>
       <div class="btrack"><div class="bar opc"></div></div>
-      <div class="bval">HK$582–792<small>＝ 0.7%</small></div>
+      <div class="bval">HK$582–792<small>＝ 0.5–0.7%</small></div>
     </div>
   </div>
-  <div class="cap"><span class="bar"></span><span><b>圖說：</b>香港 = 100%。深圳佔 42–62%；OPC 佔 0.7%，所以條粗度睇唔到——呢個就係差距本身。</span></div>
+  <div class="cap"><span class="bar"></span><span><b>圖說：</b>香港 = 100%。深圳佔 38–56%；OPC 佔 0.5–0.7%，所以條粗度睇唔到——呢個就係差距本身。</span></div>
 </section>
 
 <!-- 4 ───────────────────────── -->
 <section class="slide">
   <div class="kick">03 · 香港</div>
-  <h2>101,000 係點砌出嚟</h2>
+  <h2>110,000 係點砌出嚟</h2>
   <div class="split">
     <div>
       <div class="donut" style="background:conic-gradient(
-        #22262f 0 27.72%, #5b7a8c 27.72% 51.49%, #c9962e 51.49% 75.25%, #bf4520 75.25% 100%)">
-        <div class="mid"><div class="n">101,000</div><div class="t">HK$ · 4 個職位</div></div>
+        #22262f 0 27.27%, #5b7a8c 27.27% 54.55%, #c9962e 54.55% 76.36%, #bf4520 76.36% 100%)">
+        <div class="mid"><div class="n">110,000</div><div class="t">HK$ · 4 個職能</div></div>
       </div>
     </div>
     <div class="legend">
-      <div class="lg"><span class="dot" style="background:#22262f"></span><span class="nm">數碼營銷專員<small>選題 · 排期 · 發佈</small></span><span class="vl">28,000</span></div>
-      <div class="lg"><span class="dot" style="background:#5b7a8c"></span><span class="nm">平面設計師<small>封面 · 圖卡 · 版面</small></span><span class="vl">24,000</span></div>
-      <div class="lg"><span class="dot" style="background:#c9962e"></span><span class="nm">影片剪接師<small>口播剪成短片</small></span><span class="vl">24,000</span></div>
-      <div class="lg"><span class="dot" style="background:#bf4520"></span><span class="nm">文案 Copywriter<small>腳本 · 貼文 · 標題</small></span><span class="vl">25,000</span></div>
+      <div class="lg"><span class="dot" style="background:#22262f"></span><span class="nm">市場推廣及傳訊<small>n=8,198 · 選題 · 排期 · 發佈</small></span><span class="vl">30,000</span></div>
+      <div class="lg"><span class="dot" style="background:#5b7a8c"></span><span class="nm">設計及創意<small>n=2,294 · 封面 · 圖卡 · 版面</small></span><span class="vl">30,000</span></div>
+      <div class="lg"><span class="dot" style="background:#c9962e"></span><span class="nm">媒體及出版<small>n=503 · 長片 · 短片 · 口播</small></span><span class="vl">24,000</span></div>
+      <div class="lg"><span class="dot" style="background:#bf4520"></span><span class="nm">營運<small>n=5,023 · 排程 · 對客 · 交付</small></span><span class="vl">26,000</span></div>
     </div>
   </div>
-  <div class="cap"><span class="bar"></span><span><b>圖說：</b>四個職位缺一個都出唔到貨；上面未計 MPF，實付 106,050。</span></div>
+  <div class="cap"><span class="bar"></span><span><b>圖說：</b>四個職能缺一個都出唔到貨；上面未計 MPF，實付 115,500。<br>職能取 Nesta 大類中位數，唔用樣本過細嘅單一職位。</span></div>
 </section>
 
 <!-- 5 ───────────────────────── -->
@@ -341,13 +341,13 @@
   <div class="ratio2">
     <div class="rcard a">
       <div class="t">OPC 平過香港</div>
-      <div class="big">≈150 倍</div>
-      <div class="d">實際 134–182 倍<br>HK$106,050 ÷ HK$582–792</div>
-      <div class="years">香港請 4 人做一個月<br>＝ OPC 做 11–15 年</div>
+      <div class="big">≈170 倍</div>
+      <div class="d">實際 146–198 倍<br>HK$115,500 ÷ HK$582–792</div>
+      <div class="years">香港請 4 人做一個月<br>＝ OPC 做 12–17 年</div>
     </div>
     <div class="rcard b">
       <div class="t">OPC 平過深圳</div>
-      <div class="big">≈80 倍</div>
+      <div class="big">≈85 倍</div>
       <div class="d">實際 56–112 倍<br>HK$44,500–65,200 ÷ HK$582–792</div>
       <div class="years">深圳請 4 人做一個月<br>＝ OPC 做 4.7–9.3 年</div>
     </div>
@@ -362,7 +362,7 @@
   <div class="clockwrap">
     <div class="clockrow">
       <div class="n">香港 4 人</div>
-      <div class="track"><div class="seg" style="left:0;width:16.5%;background:var(--ink)"></div><div class="ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="track"><div class="seg" style="left:0;width:15%;background:var(--ink)"></div><div class="ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
     </div>
     <div class="axis"><span></span><div class="h"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8 小時</span></div></div>
 
@@ -375,12 +375,12 @@
 
   <div style="font-size:23px;color:var(--ink2);margin-top:52px">OPC 每月 HK$582–792 ＝</div>
   <div class="bigline" style="margin-top:14px">
-    <span class="k">香港小隊做</span><span class="v">58–79 分鐘</span>
+    <span class="k">香港小隊做</span><span class="v">53–72 分鐘</span>
     <span class="k" style="margin-left:44px">深圳小隊做</span><span class="v" style="color:var(--sz)">1.6–3.1 小時</span>
   </div>
   <div style="display:flex;gap:22px;margin-top:58px">
-    <div class="stat" style="flex:1"><div class="k">一次性設置 234–312</div><div class="v" style="font-size:30px">＝ 香港 23–31 分鐘</div></div>
-    <div class="stat" style="flex:1"><div class="k">一次性設置 234–312</div><div class="v" style="font-size:30px">＝ 深圳 40–75 分鐘</div></div>
+    <div class="stat" style="flex:1"><div class="k">一次性設置 234–312</div><div class="v" style="font-size:30px">＝ 香港 21–29 分鐘</div></div>
+    <div class="stat" style="flex:1"><div class="k">一次性設置 234–312</div><div class="v" style="font-size:30px">＝ 深圳 38–74 分鐘</div></div>
   </div>
   <div class="cap"><span class="bar"></span><span><b>圖說：</b>每條 bar ＝ 一個工作日（8 小時）；深色／藍色段就係 OPC 一個月費用等於佢哋做幾耐。</span></div>
 </section>
@@ -442,7 +442,7 @@
   <div class="q">你唔想請人、唔想管人、唔想等，<br>但要有產出 —— <em>先係 OPC 嘅位置。</em></div>
   <div class="small">
     AI 產能大約等於 1–2 個全職，唔等於 4 個人；呢份簡報比嘅係成本，唔係產出。<br>
-    資料：深圳市統計局 · 廣東省統計局 · 招聘平台 2025-11 實見 · Nesta 香港薪酬調查 2026-10<br>
+    資料：深圳市統計局 · 廣東省統計局 · 招聘平台 2025-11 實見 · Nesta 香港薪酬調查 2026-10<br>香港用 Nesta 職能大類中位數；其餘職能 Nesta 未單獨收錄，唔計入對比<br>
     匯率 1 RMB ≈ 1.09 HKD（假設，非实时）
   </div>
   <div class="foot" style="margin-top:auto;display:flex;justify-content:space-between;color:var(--ink3);font-size:19px">
@@ -470,7 +470,9 @@
   function fit(){
     var w=window.innerWidth, h=window.innerHeight;
     var s=Math.min(w/1920,h/1080);
-    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+    var x=Math.round((w-1920*s)/2);
+    var y=Math.round((h-1080*s)/2);
+    stage.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
   }
   window.addEventListener('resize',fit); fit();
 

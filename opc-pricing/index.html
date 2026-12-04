@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OPC · 方案與定價 · 2026</title>
+<title>AI 一人公司認證架構師 · 證書課程 · 2026</title>
 <style>
   :root{
     --bg:#0a0a0c; --ink:#f4f1ea; --muted:#8a8578; --dim:rgba(244,241,234,.55);
     --line:#8a8578; --gold:#c8b88a;
+    --paper:#f2ecdd; --paper2:#e9e1cd; --ink2:#2b2620; --gold2:#a9854f;
   }
   *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
   html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
@@ -29,71 +30,85 @@
   .ct{position:absolute;inset:96px 0;display:flex;flex-direction:column;justify-content:center;
       align-items:center;text-align:center;padding:0 150px;z-index:1}
 
-  .kick.lat{letter-spacing:.12em;text-transform:none;font-size:21px}
   .kick{font-family:-apple-system,"PingFang TC",sans-serif;font-size:19px;letter-spacing:.42em;
         color:var(--muted);font-weight:600;text-transform:uppercase}
-  h1{font-size:104px;line-height:1.14;letter-spacing:-2px;font-weight:400;margin:38px 0 0}
+  .kick.g{color:var(--gold);letter-spacing:.3em}
+  h1{font-size:78px;line-height:1.16;letter-spacing:-1.6px;font-weight:400;margin:30px 0 0}
   h1 em{font-style:normal;color:var(--gold)}
-  h2{font-size:76px;line-height:1.2;letter-spacing:-1.4px;font-weight:400;margin:26px 0 0}
-  .hr{width:0;height:1px;background:var(--line);margin:44px auto 0;animation:rule 1.2s .25s cubic-bezier(.2,.7,.2,1) forwards}
+  h2{font-size:68px;line-height:1.2;letter-spacing:-1.4px;font-weight:400;margin:24px 0 0}
+  h2 em{font-style:normal;color:var(--gold)}
+  .hr{width:0;height:1px;background:var(--line);margin:38px auto 0;animation:rule 1.2s .25s cubic-bezier(.2,.7,.2,1) forwards}
   @keyframes rule{to{width:200px}}
-  .sub{font-family:-apple-system,"PingFang TC",sans-serif;font-size:27px;letter-spacing:.14em;
-       color:var(--muted);margin-top:34px;line-height:1.7}
+  .sub{font-family:-apple-system,"PingFang TC",sans-serif;font-size:26px;letter-spacing:.12em;
+       color:var(--muted);margin-top:30px;line-height:1.7}
 
-  /* 兩欄 */
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:90px;width:100%;max-width:1500px;margin-top:64px}
-  .col{text-align:left;padding-top:34px;border-top:1px solid rgba(138,133,120,.45)}
-  .col .h{font-size:44px;letter-spacing:-.6px;margin:0}
-  .col .p{font-family:-apple-system,"PingFang TC",sans-serif;font-size:24px;line-height:1.75;
-          color:var(--dim);margin-top:18px}
-  .col .price{font-family:-apple-system,"PingFang TC",sans-serif;font-size:34px;color:var(--ink);
-              margin-top:22px;letter-spacing:.02em}
+  /* ===== 證書 ===== */
+  .certWrap{margin-top:34px;filter:drop-shadow(0 26px 60px rgba(0,0,0,.62))}
+  .cert{position:relative;width:800px;height:565px;background:
+      linear-gradient(160deg,#fbf7ec 0%,var(--paper) 42%,var(--paper2) 100%);
+      color:var(--ink2);padding:13px}
+  .cert:before{content:"";position:absolute;inset:0;border:1px solid var(--gold2);pointer-events:none}
+  .certIn{position:absolute;inset:13px;border:2px solid var(--gold2);padding:26px 34px 20px;
+          display:flex;flex-direction:column;align-items:center;text-align:center}
+  .certIn:before{content:"";position:absolute;inset:6px;border:1px solid rgba(169,133,79,.45);pointer-events:none}
+  .cTop{display:flex;align-items:center;gap:16px}
+  .cTop img{height:46px;width:auto;display:block}
+  .cTop .cOrg{font-family:-apple-system,"PingFang TC",sans-serif;font-size:11px;letter-spacing:.34em;
+              color:var(--gold2);border-left:1px solid rgba(169,133,79,.5);padding-left:16px;line-height:1.7;text-align:left}
+  .cKind{font-family:-apple-system,"PingFang TC",sans-serif;font-size:11px;letter-spacing:.44em;
+         color:#8a7350;margin-top:16px}
+  .cTitle{font-size:38px;line-height:1.24;letter-spacing:-.5px;margin-top:8px}
+  .cEn{font-family:Georgia,serif;font-size:14px;letter-spacing:.28em;color:#7a6a4e;margin-top:6px;text-transform:uppercase}
+  .cBody{font-family:-apple-system,"PingFang TC",sans-serif;font-size:12px;line-height:1.9;color:#6a5f4d;
+         margin-top:14px;max-width:600px}
+  .cName{margin-top:12px;width:430px;border-bottom:1px solid rgba(43,38,32,.45);padding-bottom:8px;
+         font-size:26px;letter-spacing:.06em;color:#8f8672}
+  .cFoot{position:absolute;left:60px;right:60px;bottom:34px;display:flex;align-items:flex-end;justify-content:space-between}
+  .cSig{text-align:left}
+  .cSig .sg{font-size:25px;font-style:italic;letter-spacing:.02em;color:#2b2620;line-height:1}
+  .cSig .line{width:190px;height:1px;background:rgba(43,38,32,.4);margin-top:8px}
+  .cSig .nm{font-family:-apple-system,"PingFang TC",sans-serif;font-size:9.5px;letter-spacing:.16em;
+            color:#7a6a4e;margin-top:6px}
+  .cMeta{text-align:right;font-family:-apple-system,"PingFang TC",sans-serif;font-size:9.5px;
+         letter-spacing:.1em;color:#7a6a4e;line-height:1.9}
+  .cMeta b{display:block;font-family:Georgia,serif;font-size:13px;letter-spacing:.14em;color:#3b3227;font-weight:400}
 
-  /* 六格 */
-  .six{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 60px;width:100%;max-width:1500px;margin-top:64px}
-  .cell{text-align:left;border-top:1px solid rgba(138,133,120,.4);padding-top:20px}
-  .cell .n{font-family:-apple-system,"PingFang TC",sans-serif;font-size:15px;letter-spacing:.3em;color:var(--muted)}
-  .cell .t{font-size:34px;margin-top:10px;letter-spacing:-.4px}
-  .cell .d{font-family:-apple-system,"PingFang TC",sans-serif;font-size:20px;color:var(--dim);
-           margin-top:8px;line-height:1.6}
+  /* 表格 / 六堂 */
+  .rows{width:100%;max-width:1560px;margin-top:26px;text-align:left}
+  .row{display:grid;grid-template-columns:82px 1.05fr 1.5fr;gap:34px;align-items:center;
+       padding:15px 8px;border-top:1px solid rgba(138,133,120,.32)}
+  .row:last-child{border-bottom:1px solid rgba(138,133,120,.32)}
+  .row .n{font-family:-apple-system,"PingFang TC",sans-serif;font-size:14px;letter-spacing:.24em;color:var(--gold)}
+  .row .t{font-size:27px;line-height:1.3;letter-spacing:-.2px}
+  .row .d{font-family:-apple-system,"PingFang TC",sans-serif;font-size:19px;color:var(--dim);line-height:1.5}
 
-  /* 清單 */
-  .list{display:grid;grid-template-columns:1fr 1fr;gap:20px 70px;width:100%;max-width:1400px;margin-top:46px;text-align:left}
-  .list div{font-family:-apple-system,"PingFang TC",sans-serif;font-size:25px;color:var(--dim);
-            padding-left:26px;position:relative;line-height:1.6}
-  .list div:before{content:"";position:absolute;left:0;top:14px;width:12px;height:1px;background:var(--line)}
+  /* 兩欄 / 三欄 */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:86px;width:100%;max-width:1450px;margin-top:52px;text-align:left}
+  .col{border-top:1px solid rgba(138,133,120,.45);padding-top:26px}
+  .col .h{font-family:-apple-system,"PingFang TC",sans-serif;font-size:15px;letter-spacing:.3em;color:var(--muted)}
+  .col .p{font-family:-apple-system,"PingFang TC",sans-serif;font-size:24px;line-height:1.8;color:var(--dim);margin-top:16px}
+  .col .p b{color:var(--ink);font-weight:600}
 
-  /* 三層 */
-  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:54px;width:100%;max-width:1560px;margin-top:60px;text-align:left}
-  .tier{border-top:1px solid rgba(138,133,120,.45);padding-top:26px}
-  .tier .lbl{font-family:-apple-system,"PingFang TC",sans-serif;font-size:15px;letter-spacing:.3em;color:var(--muted)}
-  .tier .nm{font-size:38px;margin-top:12px;line-height:1.25}
-  .tier .one{font-family:-apple-system,"PingFang TC",sans-serif;font-size:21px;color:var(--dim);margin-top:14px;line-height:1.6}
-  .tier .fit{font-family:-apple-system,"PingFang TC",sans-serif;font-size:19px;color:var(--muted);margin-top:18px;letter-spacing:.04em}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;width:100%;max-width:1500px;margin-top:50px;text-align:left}
+  .three .c{border-top:1px solid rgba(138,133,120,.45);padding-top:22px}
+  .three .k{font-family:-apple-system,"PingFang TC",sans-serif;font-size:13px;letter-spacing:.28em;color:var(--gold)}
+  .three .v{font-size:29px;line-height:1.34;margin-top:12px}
+  .three .n{font-family:-apple-system,"PingFang TC",sans-serif;font-size:19px;color:var(--dim);line-height:1.6;margin-top:10px}
 
-  /* 方案頁：兩欄 */
-  .pkg{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;width:100%;max-width:1220px;margin-top:48px;text-align:left}
-  .pkg .h{font-family:-apple-system,"PingFang TC",sans-serif;font-size:16px;letter-spacing:.3em;color:var(--muted)}
-  .pkg ul{list-style:none;padding:0;margin:22px 0 0}
-  .pkg li{font-family:-apple-system,"PingFang TC",sans-serif;font-size:24px;line-height:1.5;color:var(--ink);
-          padding-left:28px;position:relative;margin-bottom:14px}
-  .pkg li:before{content:"";position:absolute;left:0;top:15px;width:12px;height:1px;background:var(--line)}
-  .pkg .no li{color:var(--dim);font-size:22px}
-  .pkg .meta{margin-top:30px;padding-top:22px;border-top:1px solid rgba(138,133,120,.35)}
-  .pkg .meta div{font-family:-apple-system,"PingFang TC",sans-serif;font-size:20px;color:var(--dim);line-height:1.7}
-  .pkg .meta b{color:var(--ink);font-weight:600}
+  .list{display:grid;grid-template-columns:1fr 1fr;gap:16px 66px;width:100%;max-width:1400px;margin-top:34px;text-align:left}
+  .list div{font-family:-apple-system,"PingFang TC",sans-serif;font-size:23px;color:var(--dim);
+            padding-left:26px;position:relative;line-height:1.55}
+  .list div:before{content:"";position:absolute;left:0;top:13px;width:12px;height:1px;background:var(--line)}
 
-  .pick{display:grid;gap:24px;margin-top:50px;text-align:center}
-  .pick div{font-family:-apple-system,"PingFang TC",sans-serif;font-size:33px;color:var(--ink);line-height:1.5}
-  .pick b{color:var(--gold);font-weight:600}
+  .quote{font-size:42px;line-height:1.45;letter-spacing:-.6px;max-width:1350px;margin-top:10px}
+  .quote em{font-style:normal;color:var(--gold)}
 
-  /* 收尾 */
-  .endline{font-size:64px;line-height:1.3;letter-spacing:-1px;margin-top:6px}
+  .endline{font-size:62px;line-height:1.32;letter-spacing:-1px;margin-top:20px}
   .endline em{font-style:normal;color:var(--gold)}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;width:100%;max-width:1400px;margin-top:64px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;width:100%;max-width:1360px;margin-top:54px}
   .st{text-align:center}
-  .st .k{font-family:-apple-system,"PingFang TC",sans-serif;font-size:16px;letter-spacing:.3em;color:var(--muted)}
-  .st .v{font-size:36px;margin-top:12px}
+  .st .k{font-family:-apple-system,"PingFang TC",sans-serif;font-size:15px;letter-spacing:.3em;color:var(--muted)}
+  .st .v{font-size:33px;margin-top:12px;line-height:1.35}
 
   /* HUD */
   #hud{position:absolute;left:60px;right:60px;bottom:36px;z-index:9;display:flex;align-items:center;gap:18px;
@@ -114,191 +129,215 @@
 <body>
 <div id="wrap"><div id="stage">
 
-<!-- 1 -->
+<!-- 1 開頭：證書 -->
 <section class="slide on">
   <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
+  <div class="ct" style="justify-content:flex-start;padding-top:56px">
+    <div class="kick g">OPC CERTIFIED ARCHITECT · 證書課程</div>
+    <h1 style="font-size:64px;margin-top:22px">六堂之後，你攞到手嘅係<em>呢張</em>。</h1>
+
+    <div class="certWrap">
+      <div class="cert">
+        <div class="certIn">
+          <div class="cTop">
+            <img src="../assets/logo-ailion.png" alt="Lion AI 獅子智能">
+            <div class="cOrg">LION AI 獅子智能<br>AI 一人公司學院</div>
+          </div>
+          <div class="cKind">CERTIFICATE OF COMPLETION</div>
+          <div class="cTitle">AI 一人公司認證架構師</div>
+          <div class="cEn">OPC Certified Architect</div>
+          <div class="cBody">This is to certify that the holder has completed the six-session programme,<br>submitted all coursework and passed the assessment.</div>
+          <div class="cName">學員姓名</div>
+          <div class="cFoot">
+            <div class="cSig">
+              <div class="sg">Bruce Lam</div>
+              <div class="line"></div>
+              <div class="nm">布 Sir · 創辦人 · Lion AI 獅子智能</div>
+            </div>
+            <div class="cMeta">
+              <b>OPC-2027-001</b>
+              獨立編號 · 線上可查證<br>aibunny.zo.space/opc-cert-verify
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub" style="margin-top:26px">六堂 · 考核 · 證書　｜　唔係買個 course，係考一個身份</div>
+  </div>
+</section>
+
+<!-- 2 呢個班係咩 -->
+<section class="slide">
+  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
   <div class="ct">
-    <div class="kick">OPC · One Person Company</div>
-    <h1>唔使請人，<br>都做到<em>一隊人</em>嘅事。</h1>
+    <div class="kick">呢個班係咩</div>
+    <h2>唔係教你用工具，<br>係考你<em>起得到一套系統</em>。</h2>
     <div class="hr"></div>
-    <div class="sub">2026 · 三條路 · 你揀邊條</div>
-  </div>
-</section>
-
-<!-- 2 -->
-<section class="slide">
-  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
-  <div class="ct">
-    <div class="kick">一句</div>
-    <h2>你買嘅唔係軟件，<br>係一套「<em>唔使請人</em>」嘅系統。</h2>
-    <div class="hr"></div>
-    <div class="sub">工具會換，系統唔會。系統先係你嘅資產。</div>
-  </div>
-</section>
-
-<!-- 3 三層 -->
-<section class="slide">
-  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
-  <div class="ct">
-    <div class="kick">三條路</div>
-    <h2 style="font-size:56px">自己學 · 幫你裝 · 考認證</h2>
-    <div class="tiers">
-      <div class="tier">
-        <div class="lbl">A</div>
-        <div class="nm">OPC 2.01<br>課程</div>
-        <div class="one">自己學、自己裝</div>
-        <div class="fit">適合：預算細、肯學</div>
+    <div class="sub">六堂＋考核＋證書。功課要真嘢上線，唔係聽完就算。</div>
+    <div class="cols" style="max-width:1180px;margin-top:44px">
+      <div class="col">
+        <div class="h">你而家</div>
+        <div class="p">AI 工具學習者<br><span style="font-size:20px">識用、但生意同收入冇明顯變化</span></div>
       </div>
-      <div class="tier">
-        <div class="lbl">B</div>
-        <div class="nm">OPC 系統<br>代設置</div>
-        <div class="one">我幫你裝好，你直接用</div>
-        <div class="fit">適合：唔想學、要快</div>
-      </div>
-      <div class="tier">
-        <div class="lbl">C</div>
-        <div class="nm">Certified<br>Architect</div>
-        <div class="one">考到認證＋接單資格</div>
-        <div class="fit">適合：想拎身份＋接單</div>
+      <div class="col">
+        <div class="h">六堂之後</div>
+        <div class="p"><b>AI 一人公司認證架構師</b><br><span style="font-size:20px">有系統、有作品、有報價框架、有認證</span></div>
       </div>
     </div>
-    <div class="sub">三條路同一個終點：一套你自己嘅 OPC。</div>
   </div>
 </section>
 
-<!-- 4 A -->
+<!-- 3 六堂 -->
+<section class="slide">
+  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
+  <div class="ct" style="justify-content:flex-start;padding-top:74px">
+    <div class="kick">課程內容</div>
+    <h2 style="font-size:52px;margin-top:18px">六堂，每堂交一份功課</h2>
+    <div class="rows">
+      <div class="row"><div class="n">01</div><div class="t">商業定位</div><div class="d">定位聲明 ＋ 一人公司業務地圖　<span style="color:var(--gold)">實體開班日</span></div></div>
+      <div class="row"><div class="n">02</div><div class="t">OPC 系統建立（一）<br><span style="font-size:19px;color:var(--dim)">AI 員工軍團架構</span></div><div class="d">自己嘅 AI 員工組織圖</div></div>
+      <div class="row"><div class="n">03</div><div class="t">OPC 系統建立（二）<br><span style="font-size:19px;color:var(--dim)">流水線實裝</span></div><div class="d">你嘅第一條流水線上線運行</div></div>
+      <div class="row"><div class="n">04</div><div class="t">Lovable Vibe Coding<br><span style="font-size:19px;color:var(--dim)">起真系統</span></div><div class="d">一個 live 作品：網站／會員／收款／CRM</div></div>
+      <div class="row"><div class="n">05</div><div class="t">AI Marketer ＋ 收單實務</div><div class="d">AI Marketing 作戰方案 ＋ 你自己嘅報價框架</div></div>
+      <div class="row"><div class="n">06</div><div class="t">搵客實戰 ＋ 畢業</div><div class="d">功課總驗收、頒證書、接單安排　<span style="color:var(--gold)">實體畢業日</span></div></div>
+    </div>
+    <div class="sub" style="font-size:21px;margin-top:24px">貫穿主線：布 Sir 25 年商業實戰 — 報價、開價、收單、踩坑，每堂滲入</div>
+  </div>
+</section>
+
+<!-- 4 學制 -->
 <section class="slide">
   <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
   <div class="ct">
-    <div class="kick lat">A · OPC 2.01 課程</div>
-    <h2 style="font-size:58px">自己學，自己裝</h2>
-    <div class="pkg">
-      <div>
-        <div class="h">包咩</div>
-        <ul>
-          <li>10 個 skill，裝好可用</li>
-          <li>14 步安裝手冊</li>
-          <li>提示詞卡</li>
-          <li>5 堂課 ＋ 錄播</li>
-          <li>安裝包</li>
-        </ul>
+    <div class="kick">學制</div>
+    <h2>一個半月，<em>六堂</em>。</h2>
+    <div class="three">
+      <div class="c"><div class="k">時間</div><div class="v">每堂<br>2.5–3 小時</div><div class="n">一個半月完成</div></div>
+      <div class="c"><div class="k">形式上</div><div class="v">2 堂實體<br>4 堂 Zoom</div><div class="n">第一堂＋畢業堂在香港</div></div>
+      <div class="c"><div class="k">跟得上</div><div class="v">每堂<br>有錄播</div><div class="n">缺課都跟得到</div></div>
+    </div>
+    <div class="sub">第 3 堂以小組陪跑形式上線（3–4 人一組）—— 唔係你自己摸。</div>
+  </div>
+</section>
+
+<!-- 5 考核 -->
+<section class="slide">
+  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
+  <div class="ct">
+    <div class="kick">考核</div>
+    <h2>交齊功課，<em>真嘢上線</em>，就過。</h2>
+    <div class="cols" style="max-width:1440px;margin-top:50px">
+      <div class="col">
+        <div class="h">點樣算過</div>
+        <div class="p">六堂每堂一份功課<br>全部交齊 ＋ 達標 ＝ 通過<br><b>以「真嘢上線」為準</b>：頁面 live、流水線跑過、內容出咗街</div>
       </div>
-      <div class="no">
-        <div class="h">唔包</div>
-        <ul>
-          <li>代做</li>
-          <li>代裝</li>
-          <li>帶做</li>
-        </ul>
-        <div class="meta">
-          <div>售後：<b>課程期內</b></div>
-          <div>形式：<b>5 堂＋錄播＋安裝包</b></div>
+      <div class="col">
+        <div class="h">唔過點算</div>
+        <div class="p">30 日內 <b>一次免費補考</b><br>仍未達標：<b>可無限期重交</b><br>或轉旁聽身份，跟下一班</div>
+      </div>
+    </div>
+    <div class="sub" style="font-size:22px">唔用 lead 數量做硬指標 —— 睇你交唔交得出真嘢。</div>
+  </div>
+</section>
+
+<!-- 6 證書細節 -->
+<section class="slide">
+  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
+  <div class="ct">
+    <div class="kick">證書</div>
+    <h2>每張有<em>編號</em>，線上查得到。</h2>
+    <div class="three" style="max-width:1460px;margin-top:56px">
+      <div class="c"><div class="k">名稱</div><div class="v">AI 一人公司<br>認證架構師</div><div class="n">OPC Certified Architect</div></div>
+      <div class="c"><div class="k">頒發</div><div class="v">Lion AI 獅子智能<br>＋ 布 Sir 簽名</div><div class="n">親筆簽署</div></div>
+      <div class="c"><div class="k">編號</div><div class="v">獨立編號<br>OPC-2027-001</div><div class="n">線上查證：aibunny.zo.space/opc-cert-verify</div></div>
+    </div>
+    <div class="sub">證書係你對客嗰陣，最快講清「我係邊個」嘅一張紙。</div>
+  </div>
+</section>
+
+<!-- 7 派單 照實 -->
+<section class="slide">
+  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
+  <div class="ct">
+    <div class="kick">派單 · 照實講</div>
+    <h2>優先機會，<em>但單量唔保證</em>。</h2>
+    <div class="cols" style="max-width:1420px;margin-top:46px">
+      <div class="col">
+        <div class="h">你會有咩</div>
+        <div class="p">通過考核 → 認證架構師資格<br><b>優先獲得 Lion AI 接單網絡機會</b></div>
+      </div>
+      <div class="col">
+        <div class="h">單從邊度嚟</div>
+        <div class="p">① Lion AI 自家項目<br>② 轉介網絡<br>③ 你自己搵客 ＋ 認證背書</div>
+      </div>
+    </div>
+    <div class="sub" style="font-size:22px">單量取決於市場同你嘅交付能力 —— 我哋唔會應承「包派單」。</div>
+  </div>
+</section>
+
+<!-- 8 適合 / 唔啱 -->
+<section class="slide">
+  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
+  <div class="ct" style="padding-top:0">
+    <div class="kick">講明先</div>
+    <h2 style="font-size:54px;margin-top:18px">呢個班，邊個讀得過癮</h2>
+    <div class="cols" style="max-width:1500px;margin-top:36px;gap:80px">
+      <div class="col">
+        <div class="h">啱你，如果你</div>
+        <div class="list" style="grid-template-columns:1fr;margin-top:18px;gap:14px">
+          <div>用過 AI 工具，但生意／收入冇明顯變化</div>
+          <div>想開一條自己嘅生意線，唔知點包裝、點報價、點收單</div>
+          <div>專業人士：保險、顧問、設計、補習、餐飲</div>
+          <div>一人公司／細團隊老闆，想用 AI 頂住幾個崗位</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="h">唔啱，如果你</div>
+        <div class="list" style="grid-template-columns:1fr;margin-top:18px;gap:14px">
+          <div>只想聽概念，未打算開機做</div>
+          <div>想搵人代做、代裝、帶做 —— 呢度冇，全部自己動手</div>
+        </div>
+        <div style="font-family:-apple-system,'PingFang TC',sans-serif;font-size:19px;color:var(--dim);margin-top:22px;line-height:1.7">
+          唔急。可以先嚟分享會聽一輪，或面談時一齊睇你時間放唔放得落。
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 5 B -->
+<!-- 9 名額流程 -->
 <section class="slide">
   <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
   <div class="ct">
-    <div class="kick lat">B · OPC 系統代設置</div>
-    <h2 style="font-size:58px">我幫你裝好，你直接用</h2>
-    <div class="pkg">
-      <div>
-        <div class="h">包咩</div>
-        <ul>
-          <li>4 個工具接駁</li>
-          <li>10 個 skill 裝好</li>
-          <li>6 個平台授權</li>
-          <li>DS Bot 開好</li>
-          <li>跑通一條片</li>
-        </ul>
-      </div>
-      <div class="no">
-        <div class="h">唔包</div>
-        <ul>
-          <li>代出內容</li>
-          <li>代營運</li>
-          <li>品牌視覺設計</li>
-          <li>工具 token</li>
-        </ul>
-        <div class="meta">
-          <div>售後：<b>45 日支援</b></div>
-          <div>形式：<b>14 步 · 4 週</b></div>
-        </div>
-      </div>
+    <div class="kick">名額同流程</div>
+    <h2>首屆 <em>10 位</em>，傾完先收。</h2>
+    <div class="three" style="max-width:1440px;margin-top:52px">
+      <div class="c"><div class="k">名額</div><div class="v">首屆早鳥<br>10 位</div><div class="n">額滿即止</div></div>
+      <div class="c"><div class="k">收生</div><div class="v">1:1 Zoom<br>面談篩選</div><div class="n">傾完先收錢，唔啱唔收</div></div>
+      <div class="c"><div class="k">面談問</div><div class="v">三樣</div><div class="n">想做咩生意 · 部機咩規格 · 打算放幾多時間</div></div>
     </div>
+    <div class="sub">價錢於 1:1 面談交代，唔會喺群或公開頁講。</div>
   </div>
 </section>
 
-<!-- 6 C -->
-<section class="slide">
-  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
-  <div class="ct">
-    <div class="kick lat">C · Certified Architect</div>
-    <h2 style="font-size:58px">考到認證，接單有底氣</h2>
-    <div class="pkg">
-      <div>
-        <div class="h">包咩</div>
-        <ul>
-          <li>商業定位</li>
-          <li>起一套自己嘅系統</li>
-          <li>Lovable 建站</li>
-          <li>報價、收單</li>
-          <li>搵客</li>
-          <li>證書</li>
-        </ul>
-      </div>
-      <div class="no">
-        <div class="h">唔包</div>
-        <ul>
-          <li>保證派單</li>
-          <li>退款</li>
-          <li>代做功課</li>
-        </ul>
-        <div class="meta">
-          <div>售後：<b>補考 30 日一次免費</b>、無限期重交</div>
-          <div>形式：<b>6 堂（2 實體＋4 Zoom）· 一個半月</b></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 7 點揀 -->
-<section class="slide">
-  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
-  <div class="ct">
-    <div class="kick">點揀</div>
-    <h2 style="font-size:54px">一句話就知</h2>
-    <div class="pick">
-      <div>唔識裝 → <b>B</b>　·　自己學 → <b>A</b></div>
-      <div>想拎認證同接單 → <b>C</b></div>
-      <div>已付年費 → 可以補差價入 <b>C</b></div>
-    </div>
-    <div class="sub">C 首屆名額 10 位，先到先得。</div>
-  </div>
-</section>
-
-<!-- 8 下一步 -->
+<!-- 10 收尾 -->
 <section class="slide">
   <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
   <div class="ct">
     <div class="kick">下一步</div>
-    <div class="endline">今日揀路，<br>其餘<em>一對一</em>傾。</div>
+    <div class="endline">你唔係買一個課程，<br>你係考一個<em>身份</em>。</div>
     <div class="steps">
-      <div class="st"><div class="k">今日</div><div class="v">揀 A / B / C</div></div>
-      <div class="st"><div class="k">一對一</div><div class="v">價錢同檔期</div></div>
-      <div class="st"><div class="k">名額</div><div class="v">C 首屆 10 位</div></div>
+      <div class="st"><div class="k">今日</div><div class="v">睇下有冇位</div></div>
+      <div class="st"><div class="k">一對一</div><div class="v">傾清楚再決定</div></div>
+      <div class="st"><div class="k">開班</div><div class="v">六堂 · 一個半月</div></div>
     </div>
-    <div class="sub">價錢於 1:1 面談交代；唔會喺群或公開頁講。</div>
+    <div class="sub">AI 一人公司認證架構師 · OPC Certified Architect</div>
   </div>
 </section>
 
 <div id="hud">
-  <span id="cnt">1 / 8</span>
+  <span id="cnt">1 / 10</span>
   <div id="prog"><i></i></div>
   <span>← →</span>
 </div>

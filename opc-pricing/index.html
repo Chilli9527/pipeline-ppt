@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPC · 方案與定價 · 2026</title>
+<style>
+  :root{
+    --bg:#0a0a0c; --ink:#f4f1ea; --muted:#8a8578; --dim:rgba(244,241,234,.55);
+    --line:#8a8578; --gold:#c8b88a;
+  }
+  *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+  html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+  body{color:var(--ink);font-family:Georgia,"Songti TC","Noto Serif TC","PingFang TC",serif}
+
+  #wrap{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
+  #stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg)}
+
+  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s ease}
+  .slide.on{opacity:1;visibility:visible}
+
+  /* 電影框：上下黑邊 + 暗角 */
+  .lb{position:absolute;left:0;right:0;height:96px;background:#000;z-index:3}
+  .lb.t{top:0}
+  .lb.b{bottom:0}
+  .vig{position:absolute;inset:0;z-index:2;pointer-events:none;
+       background:radial-gradient(ellipse at 50% 46%,transparent 34%,rgba(0,0,0,.86) 100%)}
+
+  .ct{position:absolute;inset:96px 0;display:flex;flex-direction:column;justify-content:center;
+      align-items:center;text-align:center;padding:0 150px;z-index:1}
+
+  .kick.lat{letter-spacing:.12em;text-transform:none;font-size:21px}
+  .kick{font-family:-apple-system,"PingFang TC",sans-serif;font-size:19px;letter-spacing:.42em;
+        color:var(--muted);font-weight:600;text-transform:uppercase}
+  h1{font-size:104px;line-height:1.14;letter-spacing:-2px;font-weight:400;margin:38px 0 0}
+  h1 em{font-style:normal;color:var(--gold)}
+  h2{font-size:76px;line-height:1.2;letter-spacing:-1.4px;font-weight:400;margin:26px 0 0}
+  .hr{width:0;height:1px;background:var(--line);margin:44px auto 0;animation:rule 1.2s .25s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rule{to{width:200px}}
+  .sub{font-family:-apple-system,"PingFang TC",sans-serif;font-size:27px;letter-spacing:.14em;
+       color:var(--muted);margin-top:34px;line-height:1.7}
+
+  /* 兩欄 */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:90px;width:100%;max-width:1500px;margin-top:64px}
+  .col{text-align:left;padding-top:34px;border-top:1px solid rgba(138,133,120,.45)}
+  .col .h{font-size:44px;letter-spacing:-.6px;margin:0}
+  .col .p{font-family:-apple-system,"PingFang TC",sans-serif;font-size:24px;line-height:1.75;
+          color:var(--dim);margin-top:18px}
+  .col .price{font-family:-apple-system,"PingFang TC",sans-serif;font-size:34px;color:var(--ink);
+              margin-top:22px;letter-spacing:.02em}
+
+  /* 六格 */
+  .six{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 60px;width:100%;max-width:1500px;margin-top:64px}
+  .cell{text-align:left;border-top:1px solid rgba(138,133,120,.4);padding-top:20px}
+  .cell .n{font-family:-apple-system,"PingFang TC",sans-serif;font-size:15px;letter-spacing:.3em;color:var(--muted)}
+  .cell .t{font-size:34px;margin-top:10px;letter-spacing:-.4px}
+  .cell .d{font-family:-apple-system,"PingFang TC",sans-serif;font-size:20px;color:var(--dim);
+           margin-top:8px;line-height:1.6}
+
+  /* 清單 */
+  .list{display:grid;grid-template-columns:1fr 1fr;gap:20px 70px;width:100%;max-width:1400px;margin-top:46px;text-align:left}
+  .list div{font-family:-apple-system,"PingFang TC",sans-serif;font-size:25px;color:var(--dim);
+            padding-left:26px;position:relative;line-height:1.6}
+  .list div:before{content:"";position:absolute;left:0;top:14px;width:12px;height:1px;background:var(--line)}
+
+  /* 收尾 */
+  .endline{font-size:64px;line-height:1.3;letter-spacing:-1px;margin-top:6px}
+  .endline em{font-style:normal;color:var(--gold)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;width:100%;max-width:1400px;margin-top:64px}
+  .st{text-align:center}
+  .st .k{font-family:-apple-system,"PingFang TC",sans-serif;font-size:16px;letter-spacing:.3em;color:var(--muted)}
+  .st .v{font-size:36px;margin-top:12px}
+
+  /* HUD */
+  #hud{position:absolute;left:60px;right:60px;bottom:36px;z-index:9;display:flex;align-items:center;gap:18px;
+       font-family:-apple-system,"PingFang TC",sans-serif;font-size:12px;color:rgba(138,133,120,.75);letter-spacing:.2em}
+  #prog{flex:1;height:1px;background:rgba(138,133,120,.25)}
+  #prog i{display:block;height:100%;width:0;background:var(--muted);transition:width .4s ease}
+
+  body.nofx .slide{transition:none}
+
+  @media print{
+    #wrap{position:static;overflow:visible}
+    #stage{position:static;transform:none !important;width:100%;height:auto}
+    .slide{position:relative;opacity:1 !important;visibility:visible !important;height:1080px;page-break-after:always}
+    #hud{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+<!-- 1 -->
+<section class="slide on">
+  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
+  <div class="ct">
+    <div class="kick">OPC · One Person Company</div>
+    <h1>唔使請人，<br>都做到<em>一隊人</em>嘅事。</h1>
+    <div class="hr"></div>
+    <div class="sub">2026 · 學生場 · 方案與定價</div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
+  <div class="ct">
+    <div class="kick">一句</div>
+    <h2>你買嘅唔係軟件，<br>係一套「<em>唔使請人</em>」嘅系統。</h2>
+    <div class="hr"></div>
+    <div class="sub">工具會換，系統唔會。系統先係你嘅資產。</div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
+  <div class="ct">
+    <div class="kick">兩條路</div>
+    <div class="cols">
+      <div class="col">
+        <div class="h">自己學住做</div>
+        <div class="p">跟住方法自己裝、自己接、自己跑第一條線。<br>時間换金錢，慢但平。</div>
+        <div class="price">成本：你嘅時間</div>
+      </div>
+      <div class="col">
+        <div class="h">我哋幫你起</div>
+        <div class="p">代設置：我哋搭好、接通、驗收，你直接用。<br>金錢换時間，快但你要投入。</div>
+        <div class="price">HK$8,800 · 一次</div>
+      </div>
+    </div>
+    <div class="sub">兩條路都去到同一個結果：一套你自己嘅 OPC。</div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
+  <div class="ct">
+    <div class="kick lat">HK$8,800 包咩</div>
+    <h2 style="font-size:62px">六樣齊，先叫「跑得通」</h2>
+    <div class="six">
+      <div class="cell"><div class="n">01</div><div class="t">大腦</div><div class="d">DSH 裝好，DeepSeek key 接通</div></div>
+      <div class="cell"><div class="n">02</div><div class="t">片廠</div><div class="d">WorkBuddy 接好 4 個工具</div></div>
+      <div class="cell"><div class="n">03</div><div class="t">技能</div><div class="d">10 個 skill 裝好並試用通過</div></div>
+      <div class="cell"><div class="n">04</div><div class="t">發布廠</div><div class="d">Zo、Upload-Post、6 平台 Connect、WhatsApp</div></div>
+      <div class="cell"><div class="n">05</div><div class="t">編排</div><div class="d">DS Bot 開好，員工分工清楚</div></div>
+      <div class="cell"><div class="n">06</div><div class="t">驗收</div><div class="d">用你素材跑一次，發佈出街</div></div>
+    </div>
+    <div class="sub">交付標準：你嘅帳號、你嘅素材、跑得通一次。</div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
+  <div class="ct">
+    <div class="kick">唔包咩</div>
+    <h2 style="font-size:58px">講清唔包，先做得長</h2>
+    <div class="list">
+      <div>代你出內容</div><div>代你營運</div>
+      <div>無限修改</div><div>工具 token 費用</div>
+      <div>品牌視覺設計（只建議）</div><div>其他流水線</div>
+      <div>保證生意結果</div><div>平台限制風險</div>
+    </div>
+    <div class="sub">以上每一項都可以另外傾，但唔會混埋喺 8,800 入面。</div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
+  <div class="ct">
+    <div class="kick lat">8,800 之內，仲包</div>
+    <h2 style="font-size:64px">行業題材方向<br>協助建立你嘅 IP</h2>
+    <div class="hr"></div>
+    <div class="sub">唔另收費，唔拆項。</div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
+  <div class="ct">
+    <div class="kick">點揀</div>
+    <h2 style="font-size:60px">三條問題，三十秒</h2>
+    <div class="list" style="grid-template-columns:1fr;max-width:1200px;gap:26px">
+      <div>你有冇時間自己裝、自己試錯？</div>
+      <div>你想幾時開始出第一條片？</div>
+      <div>你要唔要有人幫你驗收先敢用？</div>
+    </div>
+    <div class="sub">三個都答「有／即刻／要」，就係幫你起。</div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
+  <div class="ct">
+    <div class="kick">下一步</div>
+    <div class="endline">今日揀路，<br>七日內可以<em>開工</em>。</div>
+    <div class="steps">
+      <div class="st"><div class="k">今日</div><div class="v">揀邊條路</div></div>
+      <div class="st"><div class="k">七日內</div><div class="v">開工</div></div>
+      <div class="st"><div class="k">跑通</div><div class="v">分段驗收</div></div>
+    </div>
+    <div class="sub">價錢同檔期，一對一交代。</div>
+  </div>
+</section>
+
+<div id="hud">
+  <span id="cnt">1 / 8</span>
+  <div id="prog"><i></i></div>
+  <span>← →</span>
+</div>
+
+</div></div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var cnt=document.getElementById('cnt'), prog=document.querySelector('#prog i'), cur=-1;
+
+  function fit(){
+    var w=window.innerWidth,h=window.innerHeight;
+    var s=Math.min(w/1920,h/1080);
+    stage.style.transform='translate('+Math.round((w-1920*s)/2)+'px,'+Math.round((h-1080*s)/2)+'px) scale('+s+')';
+  }
+  window.addEventListener('resize',fit); fit();
+
+  function go(n,noHash){
+    n=Math.max(0,Math.min(slides.length-1,n));
+    if(n===cur) return;
+    if(cur>-1) slides[cur].classList.remove('on');
+    slides[n].classList.add('on');
+    cur=n;
+    cnt.textContent=(n+1)+' / '+slides.length;
+    prog.style.width=(n/(slides.length-1)*100)+'%';
+    if(!noHash){try{history.replaceState(null,'','#'+(n+1));}catch(e){}}
+  }
+  function next(){go(cur+1);} function prev(){go(cur-1);}
+
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();next();}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();prev();}
+    else if(k==='Home'){e.preventDefault();go(0);}
+    else if(k==='End'){e.preventDefault();go(slides.length-1);}
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    (e.clientX/window.innerWidth<0.22)?prev():next();
+  });
+  var sx=null;
+  document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(sx===null)return;
+    var dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>50){dx<0?next():prev();}
+    sx=null;
+  },{passive:true});
+
+  if(/[?&]plain/.test(location.search)) document.body.classList.add('nofx');
+
+  slides.forEach(function(s){s.classList.remove('on');});
+  var start=1,m=location.hash.match(/#(\d+)/);
+  if(m) start=parseInt(m[1],10);
+  go(Math.max(0,Math.min(slides.length,start))-1,true);
+})();
+</script>
+</body>
+</html>

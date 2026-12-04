@@ -42,36 +42,14 @@
   .sub{font-family:-apple-system,"PingFang TC",sans-serif;font-size:26px;letter-spacing:.12em;
        color:var(--muted);margin-top:30px;line-height:1.7}
 
-  /* ===== 證書 ===== */
-  .certWrap{margin-top:34px;filter:drop-shadow(0 26px 60px rgba(0,0,0,.62))}
-  .cert{position:relative;width:800px;height:565px;background:
-      linear-gradient(160deg,#fbf7ec 0%,var(--paper) 42%,var(--paper2) 100%);
-      color:var(--ink2);padding:13px}
-  .cert:before{content:"";position:absolute;inset:0;border:1px solid var(--gold2);pointer-events:none}
-  .certIn{position:absolute;inset:13px;border:2px solid var(--gold2);padding:26px 34px 20px;
-          display:flex;flex-direction:column;align-items:center;text-align:center}
-  .certIn:before{content:"";position:absolute;inset:6px;border:1px solid rgba(169,133,79,.45);pointer-events:none}
-  .cTop{display:flex;align-items:center;gap:16px}
-  .cTop img{height:46px;width:auto;display:block}
-  .cTop .cOrg{font-family:-apple-system,"PingFang TC",sans-serif;font-size:11px;letter-spacing:.34em;
-              color:var(--gold2);border-left:1px solid rgba(169,133,79,.5);padding-left:16px;line-height:1.7;text-align:left}
-  .cKind{font-family:-apple-system,"PingFang TC",sans-serif;font-size:11px;letter-spacing:.44em;
-         color:#8a7350;margin-top:16px}
-  .cTitle{font-size:38px;line-height:1.24;letter-spacing:-.5px;margin-top:8px}
-  .cEn{font-family:Georgia,serif;font-size:14px;letter-spacing:.28em;color:#7a6a4e;margin-top:6px;text-transform:uppercase}
-  .cBody{font-family:-apple-system,"PingFang TC",sans-serif;font-size:12px;line-height:1.9;color:#6a5f4d;
-         margin-top:14px;max-width:600px}
-  .cName{margin-top:12px;width:430px;border-bottom:1px solid rgba(43,38,32,.45);padding-bottom:8px;
-         font-size:26px;letter-spacing:.06em;color:#8f8672}
-  .cFoot{position:absolute;left:60px;right:60px;bottom:34px;display:flex;align-items:flex-end;justify-content:space-between}
-  .cSig{text-align:left}
-  .cSig .sg{font-size:25px;font-style:italic;letter-spacing:.02em;color:#2b2620;line-height:1}
-  .cSig .line{width:190px;height:1px;background:rgba(43,38,32,.4);margin-top:8px}
-  .cSig .nm{font-family:-apple-system,"PingFang TC",sans-serif;font-size:9.5px;letter-spacing:.16em;
-            color:#7a6a4e;margin-top:6px}
-  .cMeta{text-align:right;font-family:-apple-system,"PingFang TC",sans-serif;font-size:9.5px;
-         letter-spacing:.1em;color:#7a6a4e;line-height:1.9}
-  .cMeta b{display:block;font-family:Georgia,serif;font-size:13px;letter-spacing:.14em;color:#3b3227;font-weight:400}
+  /* 證書實物圖 */
+  .hero{display:flex;align-items:center;gap:96px;width:100%;max-width:1600px}
+  .hero .txt{flex:1;text-align:left}
+  .hero .plate{flex:0 0 auto}
+  .hero .plate img{display:block;width:560px;height:747px;object-fit:cover;
+      border:1px solid rgba(200,184,138,.42);box-shadow:0 34px 74px rgba(0,0,0,.7)}
+  .hero .plate .cap{font-family:-apple-system,"PingFang TC",sans-serif;font-size:13px;
+      letter-spacing:.24em;color:rgba(138,133,120,.85);margin-top:16px;text-align:center}
 
   /* 表格 / 六堂 */
   .rows{width:100%;max-width:1560px;margin-top:26px;text-align:left}
@@ -132,38 +110,19 @@
 <!-- 1 開頭：證書 -->
 <section class="slide on">
   <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
-  <div class="ct" style="justify-content:flex-start;padding-top:56px">
-    <div class="kick g">OPC CERTIFIED ARCHITECT · 證書課程</div>
-    <h1 style="font-size:64px;margin-top:22px">六堂之後，你攞到手嘅係<em>呢張</em>。</h1>
-
-    <div class="certWrap">
-      <div class="cert">
-        <div class="certIn">
-          <div class="cTop">
-            <img src="../assets/logo-ailion.png" alt="Lion AI 獅子智能">
-            <div class="cOrg">LION AI 獅子智能<br>AI 一人公司學院</div>
-          </div>
-          <div class="cKind">CERTIFICATE OF COMPLETION</div>
-          <div class="cTitle">AI 一人公司認證架構師</div>
-          <div class="cEn">OPC Certified Architect</div>
-          <div class="cBody">This is to certify that the holder has completed the six-session programme,<br>submitted all coursework and passed the assessment.</div>
-          <div class="cName">學員姓名</div>
-          <div class="cFoot">
-            <div class="cSig">
-              <div class="sg">Bruce Lam</div>
-              <div class="line"></div>
-              <div class="nm">布 Sir · 創辦人 · Lion AI 獅子智能</div>
-            </div>
-            <div class="cMeta">
-              <b>OPC-2027-001</b>
-              獨立編號 · 線上可查證<br>aibunny.zo.space/opc-cert-verify
-            </div>
-          </div>
-        </div>
+  <div class="ct">
+    <div class="hero">
+      <div class="txt">
+        <div class="kick g">OPC CERTIFIED ARCHITECT · 證書課程</div>
+        <h1 style="font-size:66px;margin-top:26px">六堂之後，<br>你攞到手嘅<br>係<em>呢一張</em>。</h1>
+        <div class="hr" style="margin:38px 0 0"></div>
+        <div class="sub" style="margin-top:30px;letter-spacing:.06em">六堂 · 考核 · 證書<br>唔係買個 course，係考一個身份</div>
+      </div>
+      <div class="plate">
+        <img src="../assets/opc-cert-1.png" alt="AI 一人公司認證架構師證書">
+        <div class="cap">證書設計樣本 · 學員姓名留空</div>
       </div>
     </div>
-
-    <div class="sub" style="margin-top:26px">六堂 · 考核 · 證書　｜　唔係買個 course，係考一個身份</div>
   </div>
 </section>
 
@@ -246,11 +205,11 @@
   <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
   <div class="ct">
     <div class="kick">證書</div>
-    <h2>每張有<em>編號</em>，線上查得到。</h2>
+    <h2>每張都有<em>獨立編號</em>。</h2>
     <div class="three" style="max-width:1460px;margin-top:56px">
       <div class="c"><div class="k">名稱</div><div class="v">AI 一人公司<br>認證架構師</div><div class="n">OPC Certified Architect</div></div>
       <div class="c"><div class="k">頒發</div><div class="v">Lion AI 獅子智能<br>＋ 布 Sir 簽名</div><div class="n">親筆簽署</div></div>
-      <div class="c"><div class="k">編號</div><div class="v">獨立編號<br>OPC-2027-001</div><div class="n">線上查證：aibunny.zo.space/opc-cert-verify</div></div>
+      <div class="c"><div class="k">編號</div><div class="v">獨立編號<br>每張唔同</div><div class="n">對客時可核對身份</div></div>
     </div>
     <div class="sub">證書係你對客嗰陣，最快講清「我係邊個」嘅一張紙。</div>
   </div>

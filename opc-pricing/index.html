@@ -63,6 +63,30 @@
             padding-left:26px;position:relative;line-height:1.6}
   .list div:before{content:"";position:absolute;left:0;top:14px;width:12px;height:1px;background:var(--line)}
 
+  /* 三層 */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:54px;width:100%;max-width:1560px;margin-top:60px;text-align:left}
+  .tier{border-top:1px solid rgba(138,133,120,.45);padding-top:26px}
+  .tier .lbl{font-family:-apple-system,"PingFang TC",sans-serif;font-size:15px;letter-spacing:.3em;color:var(--muted)}
+  .tier .nm{font-size:38px;margin-top:12px;line-height:1.25}
+  .tier .one{font-family:-apple-system,"PingFang TC",sans-serif;font-size:21px;color:var(--dim);margin-top:14px;line-height:1.6}
+  .tier .fit{font-family:-apple-system,"PingFang TC",sans-serif;font-size:19px;color:var(--muted);margin-top:18px;letter-spacing:.04em}
+
+  /* 方案頁：兩欄 */
+  .pkg{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;width:100%;max-width:1220px;margin-top:48px;text-align:left}
+  .pkg .h{font-family:-apple-system,"PingFang TC",sans-serif;font-size:16px;letter-spacing:.3em;color:var(--muted)}
+  .pkg ul{list-style:none;padding:0;margin:22px 0 0}
+  .pkg li{font-family:-apple-system,"PingFang TC",sans-serif;font-size:24px;line-height:1.5;color:var(--ink);
+          padding-left:28px;position:relative;margin-bottom:14px}
+  .pkg li:before{content:"";position:absolute;left:0;top:15px;width:12px;height:1px;background:var(--line)}
+  .pkg .no li{color:var(--dim);font-size:22px}
+  .pkg .meta{margin-top:30px;padding-top:22px;border-top:1px solid rgba(138,133,120,.35)}
+  .pkg .meta div{font-family:-apple-system,"PingFang TC",sans-serif;font-size:20px;color:var(--dim);line-height:1.7}
+  .pkg .meta b{color:var(--ink);font-weight:600}
+
+  .pick{display:grid;gap:24px;margin-top:50px;text-align:center}
+  .pick div{font-family:-apple-system,"PingFang TC",sans-serif;font-size:33px;color:var(--ink);line-height:1.5}
+  .pick b{color:var(--gold);font-weight:600}
+
   /* 收尾 */
   .endline{font-size:64px;line-height:1.3;letter-spacing:-1px;margin-top:6px}
   .endline em{font-style:normal;color:var(--gold)}
@@ -97,7 +121,7 @@
     <div class="kick">OPC · One Person Company</div>
     <h1>唔使請人，<br>都做到<em>一隊人</em>嘅事。</h1>
     <div class="hr"></div>
-    <div class="sub">2026 · 學生場 · 方案與定價</div>
+    <div class="sub">2026 · 三條路 · 你揀邊條</div>
   </div>
 </section>
 
@@ -112,99 +136,164 @@
   </div>
 </section>
 
-<!-- 3 -->
+<!-- 3 三層 -->
 <section class="slide">
   <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
   <div class="ct">
-    <div class="kick">兩條路</div>
-    <div class="cols">
-      <div class="col">
-        <div class="h">自己學住做</div>
-        <div class="p">跟住方法自己裝、自己接、自己跑第一條線。<br>時間换金錢，慢但平。</div>
-        <div class="price">成本：你嘅時間</div>
+    <div class="kick">三條路</div>
+    <h2 style="font-size:56px">自己學 · 幫你裝 · 考認證</h2>
+    <div class="tiers">
+      <div class="tier">
+        <div class="lbl">A</div>
+        <div class="nm">OPC 2.01<br>課程</div>
+        <div class="one">自己學、自己裝</div>
+        <div class="fit">適合：預算細、肯學</div>
       </div>
-      <div class="col">
-        <div class="h">我哋幫你起</div>
-        <div class="p">代設置：我哋搭好、接通、驗收，你直接用。<br>金錢换時間，快但你要投入。</div>
-        <div class="price">HK$8,800 · 一次</div>
+      <div class="tier">
+        <div class="lbl">B</div>
+        <div class="nm">OPC 系統<br>代設置</div>
+        <div class="one">我幫你裝好，你直接用</div>
+        <div class="fit">適合：唔想學、要快</div>
+      </div>
+      <div class="tier">
+        <div class="lbl">C</div>
+        <div class="nm">Certified<br>Architect</div>
+        <div class="one">考到認證＋接單資格</div>
+        <div class="fit">適合：想拎身份＋接單</div>
       </div>
     </div>
-    <div class="sub">兩條路都去到同一個結果：一套你自己嘅 OPC。</div>
+    <div class="sub">三條路同一個終點：一套你自己嘅 OPC。</div>
   </div>
 </section>
 
-<!-- 4 -->
+<!-- 4 A -->
 <section class="slide">
   <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
   <div class="ct">
-    <div class="kick lat">HK$8,800 包咩</div>
-    <h2 style="font-size:62px">六樣齊，先叫「跑得通」</h2>
-    <div class="six">
-      <div class="cell"><div class="n">01</div><div class="t">大腦</div><div class="d">DSH 裝好，DeepSeek key 接通</div></div>
-      <div class="cell"><div class="n">02</div><div class="t">片廠</div><div class="d">WorkBuddy 接好 4 個工具</div></div>
-      <div class="cell"><div class="n">03</div><div class="t">技能</div><div class="d">10 個 skill 裝好並試用通過</div></div>
-      <div class="cell"><div class="n">04</div><div class="t">發布廠</div><div class="d">Zo、Upload-Post、6 平台 Connect、WhatsApp</div></div>
-      <div class="cell"><div class="n">05</div><div class="t">編排</div><div class="d">DS Bot 開好，員工分工清楚</div></div>
-      <div class="cell"><div class="n">06</div><div class="t">驗收</div><div class="d">用你素材跑一次，發佈出街</div></div>
+    <div class="kick lat">A · OPC 2.01 課程</div>
+    <h2 style="font-size:58px">自己學，自己裝</h2>
+    <div class="pkg">
+      <div>
+        <div class="h">包咩</div>
+        <ul>
+          <li>10 個 skill，裝好可用</li>
+          <li>14 步安裝手冊</li>
+          <li>提示詞卡</li>
+          <li>5 堂課 ＋ 錄播</li>
+          <li>安裝包</li>
+        </ul>
+      </div>
+      <div class="no">
+        <div class="h">唔包</div>
+        <ul>
+          <li>代做</li>
+          <li>代裝</li>
+          <li>帶做</li>
+        </ul>
+        <div class="meta">
+          <div>售後：<b>課程期內</b></div>
+          <div>形式：<b>5 堂＋錄播＋安裝包</b></div>
+        </div>
+      </div>
     </div>
-    <div class="sub">交付標準：你嘅帳號、你嘅素材、跑得通一次。</div>
   </div>
 </section>
 
-<!-- 5 -->
+<!-- 5 B -->
 <section class="slide">
   <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
   <div class="ct">
-    <div class="kick">唔包咩</div>
-    <h2 style="font-size:58px">講清唔包，先做得長</h2>
-    <div class="list">
-      <div>代你出內容</div><div>代你營運</div>
-      <div>無限修改</div><div>工具 token 費用</div>
-      <div>品牌視覺設計（只建議）</div><div>其他流水線</div>
-      <div>保證生意結果</div><div>平台限制風險</div>
+    <div class="kick lat">B · OPC 系統代設置</div>
+    <h2 style="font-size:58px">我幫你裝好，你直接用</h2>
+    <div class="pkg">
+      <div>
+        <div class="h">包咩</div>
+        <ul>
+          <li>4 個工具接駁</li>
+          <li>10 個 skill 裝好</li>
+          <li>6 個平台授權</li>
+          <li>DS Bot 開好</li>
+          <li>跑通一條片</li>
+        </ul>
+      </div>
+      <div class="no">
+        <div class="h">唔包</div>
+        <ul>
+          <li>代出內容</li>
+          <li>代營運</li>
+          <li>品牌視覺設計</li>
+          <li>工具 token</li>
+        </ul>
+        <div class="meta">
+          <div>售後：<b>45 日支援</b></div>
+          <div>形式：<b>14 步 · 4 週</b></div>
+        </div>
+      </div>
     </div>
-    <div class="sub">以上每一項都可以另外傾，但唔會混埋喺 8,800 入面。</div>
   </div>
 </section>
 
-<!-- 6 -->
+<!-- 6 C -->
 <section class="slide">
   <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
   <div class="ct">
-    <div class="kick lat">8,800 之內，仲包</div>
-    <h2 style="font-size:64px">行業題材方向<br>協助建立你嘅 IP</h2>
-    <div class="hr"></div>
-    <div class="sub">唔另收費，唔拆項。</div>
+    <div class="kick lat">C · Certified Architect</div>
+    <h2 style="font-size:58px">考到認證，接單有底氣</h2>
+    <div class="pkg">
+      <div>
+        <div class="h">包咩</div>
+        <ul>
+          <li>商業定位</li>
+          <li>起一套自己嘅系統</li>
+          <li>Lovable 建站</li>
+          <li>報價、收單</li>
+          <li>搵客</li>
+          <li>證書</li>
+        </ul>
+      </div>
+      <div class="no">
+        <div class="h">唔包</div>
+        <ul>
+          <li>保證派單</li>
+          <li>退款</li>
+          <li>代做功課</li>
+        </ul>
+        <div class="meta">
+          <div>售後：<b>補考 30 日一次免費</b>、無限期重交</div>
+          <div>形式：<b>6 堂（2 實體＋4 Zoom）· 一個半月</b></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- 7 -->
+<!-- 7 點揀 -->
 <section class="slide">
   <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
   <div class="ct">
     <div class="kick">點揀</div>
-    <h2 style="font-size:60px">三條問題，三十秒</h2>
-    <div class="list" style="grid-template-columns:1fr;max-width:1200px;gap:26px">
-      <div>你有冇時間自己裝、自己試錯？</div>
-      <div>你想幾時開始出第一條片？</div>
-      <div>你要唔要有人幫你驗收先敢用？</div>
+    <h2 style="font-size:54px">一句話就知</h2>
+    <div class="pick">
+      <div>唔識裝 → <b>B</b>　·　自己學 → <b>A</b></div>
+      <div>想拎認證同接單 → <b>C</b></div>
+      <div>已付年費 → 可以補差價入 <b>C</b></div>
     </div>
-    <div class="sub">三個都答「有／即刻／要」，就係幫你起。</div>
+    <div class="sub">C 首屆名額 10 位，先到先得。</div>
   </div>
 </section>
 
-<!-- 8 -->
+<!-- 8 下一步 -->
 <section class="slide">
   <div class="lb t"></div><div class="lb b"></div><div class="vig"></div>
   <div class="ct">
     <div class="kick">下一步</div>
-    <div class="endline">今日揀路，<br>七日內可以<em>開工</em>。</div>
+    <div class="endline">今日揀路，<br>其餘<em>一對一</em>傾。</div>
     <div class="steps">
-      <div class="st"><div class="k">今日</div><div class="v">揀邊條路</div></div>
-      <div class="st"><div class="k">七日內</div><div class="v">開工</div></div>
-      <div class="st"><div class="k">跑通</div><div class="v">分段驗收</div></div>
+      <div class="st"><div class="k">今日</div><div class="v">揀 A / B / C</div></div>
+      <div class="st"><div class="k">一對一</div><div class="v">價錢同檔期</div></div>
+      <div class="st"><div class="k">名額</div><div class="v">C 首屆 10 位</div></div>
     </div>
-    <div class="sub">價錢同檔期，一對一交代。</div>
+    <div class="sub">價錢於 1:1 面談交代；唔會喺群或公開頁講。</div>
   </div>
 </section>
 

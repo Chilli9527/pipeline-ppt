@@ -7,11 +7,14 @@ import json, os, sys, urllib.request, urllib.error
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DECKS = ["one-video-pipeline", "ai-pipeline-flow", "material-to-content", "replace-paid-tools",
-         "event-pipeline", "platform-features", "content-pipeline-text", "youtube-pipeline-flow", "one-person-army", "text-deck"]
+         "event-pipeline", "platform-features", "content-pipeline-text", "youtube-pipeline-flow", "one-person-army", "text-deck", "ai-7-blur"]
 
 paths = ["index.html", "intro.html", "play.html", "copy.html", "presentation.html", "vercel.json"]
 ASSETS = os.path.join(ROOT, "assets")
 for f in sorted(os.listdir(ASSETS)) if os.path.isdir(ASSETS) else []:
+    fp = os.path.join(ASSETS, f)
+    if os.path.isdir(fp):
+        continue
     paths.append(os.path.join("assets", f))
 for d in DECKS:
     for f in sorted(os.listdir(os.path.join(ROOT, d))):

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPC 一人公司 · 組織架構圖｜22 個 AI 員工 · 4 部門＋總部</title>
+<meta name="description" content="OPC（One Person Company）公司架構：22 個 AI 員工，4 個部門＋1 個總部。每個崗位負責什麼、工作怎樣流轉，一頁看清。">
+<style>
+  :root{
+    --gold:#C9A227; --gold2:#E8CF7A; --ink:#0B0A09; --ink2:#141210;
+    --card:#17140F; --card2:#1D1913; --line:rgba(201,162,39,.26);
+    --txt:#EDE7D9; --mut:#9A9384; --soft:#CFC7B6;
+    --m:#E8CF7A; --s:#F08A5D; --it:#6EA8E0; --f:#6CC49A; --hq:#C9A227;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);color:var(--txt);
+    font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",Arial,sans-serif;
+    line-height:1.68;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .hero{
+    padding:64px 0 44px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 72% 8%, rgba(201,162,39,.17), transparent 62%),
+      radial-gradient(600px 300px at 12% 92%, rgba(201,162,39,.08), transparent 60%),
+      var(--ink);
+    border-bottom:1px solid var(--line);
+  }
+  .hero .brand{font-size:12px;letter-spacing:.26em;color:var(--gold);font-weight:700;margin-bottom:18px}
+  h1{font-size:clamp(32px,5.6vw,56px);line-height:1.12;font-weight:900;color:#F7F2E7;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--gold)}
+  .sub{margin-top:16px;color:var(--soft);font-size:clamp(15px,2.1vw,18px);max-width:760px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 12px;text-align:center}
+  .stat b{display:block;font-size:clamp(26px,4vw,38px);font-weight:900;color:var(--gold2);line-height:1.1}
+  .stat span{font-size:12.5px;color:var(--mut)}
+  section{padding:46px 0}
+  .sec-k{font-size:11.5px;letter-spacing:.26em;color:var(--gold);font-weight:700;margin-bottom:8px}
+  h2{font-size:clamp(22px,3.4vw,32px);font-weight:800;color:#F5EFE2;line-height:1.2}
+  .lead{color:#BFB8A8;font-size:14px;max-width:800px;margin-top:8px}
+  .owner{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:linear-gradient(180deg,rgba(201,162,39,.13),rgba(201,162,39,.03));
+    border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:14px;
+  }
+  .owner .who{font-size:20px;font-weight:900;color:#F7F2E7}
+  .owner .role-tag{font-size:11.5px;letter-spacing:.12em;color:#111;background:var(--gold);padding:3px 10px;border-radius:3px;font-weight:800}
+  .owner .say{font-size:13.5px;color:var(--soft)}
+  .dept-def{color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 22px}
+  .dept-def b{color:var(--soft);font-weight:600}
+  .block{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:14px}
+  .block h3{font-size:17px;font-weight:800;color:#F5EFE2;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .block h3 small{font-size:11.5px;letter-spacing:.14em;color:var(--mut);font-weight:600}
+  .block .desc{color:var(--mut);font-size:13px;margin:4px 0 16px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:1px}
+  .roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .role{
+    background:var(--card2);border:1px solid rgba(255,255,255,.07);border-left:3px solid var(--c,var(--gold));
+    border-radius:8px;padding:13px 14px;break-inside:avoid;
+  }
+  .role .num{font-size:10.5px;letter-spacing:.14em;color:var(--mut);font-weight:700}
+  .role h4{font-size:15.5px;font-weight:800;color:#F7F2E7;margin:1px 0 4px}
+  .role p{font-size:12.5px;line-height:1.55;color:#BCB5A4}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:900px){.grid-3,.grid-2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+  .flow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+  .flow h3{font-size:15px;font-weight:800;color:var(--gold2);margin-bottom:12px}
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+  .node{font-size:12.5px;color:#EDE7D9;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);padding:6px 11px;border-radius:6px;line-height:1.35}
+  .node.hot{border-color:rgba(201,162,39,.55);background:rgba(201,162,39,.1);color:var(--gold2);font-weight:700}
+  .arr{color:var(--gold);font-size:12px;font-weight:700;padding:0 1px}
+  .flow .out{font-size:12px;color:var(--mut);margin-top:10px}
+  .flow.sales .node.hot{border-color:rgba(240,138,93,.55);background:rgba(240,138,93,.1);color:#F6A57D}
+  .flow.it .node.hot{border-color:rgba(110,168,224,.55);background:rgba(110,168,224,.1);color:#9CC4EC}
+  .flow.fin .node.hot{border-color:rgba(108,196,154,.55);background:rgba(108,196,154,.1);color:#93D8B6}
+  .note{background:rgba(201,162,39,.055);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+  .note p{font-size:13px;color:var(--soft);margin:4px 0}
+  .note b{color:var(--gold2)}
+  footer{border-top:1px solid rgba(255,255,255,.07);padding:26px 0 34px;color:var(--mut);font-size:12px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  @media print{
+    body{background:#fff;color:#111}
+    .hero{background:#fff;border-bottom:1px solid #ccc}
+    h1,.stat b,.role h4,.block h3{color:#111}
+    .role,.block,.flow,.note,.stat{background:#fff;border-color:#ccc}
+    .role p,.block .desc,.flow .out,.stat span{color:#444}
+    .chain{gap:5px}
+    section{padding:22px 0;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">LION AI · OPC ONE PERSON COMPANY</div>
+    <h1>一間公司，<em>22 個 AI 員工</em></h1>
+    <p class="sub">4 個部門 ＋ 1 個總部。每個崗位有清楚職責，工序有固定流轉。<br>你出判斷，AI 出產能。</p>
+    <div class="stats">
+      <div class="stat"><b>22</b><span>個 AI 員工（有崗位、有分工）</span></div>
+      <div class="stat"><b>4＋1</b><span>個部門（4 部門 ＋ 總部）</span></div>
+      <div class="stat"><b>10+</b><span>條自動流水線</span></div>
+      <div class="stat"><b>1</b><span>個介面．叫一聲就開工</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="owner">
+      <span class="who">布Sir · Bruce Lam</span>
+      <span class="role-tag">創辦人／決策</span>
+      <span class="say">你講一句目標 → 統籌派工 → 各部門執行 → 你驗收與拍板</span>
+    </div>
+    <div class="dept-def">
+      <span><b>部門</b>　做什麼（Marketing／Sales／IT／Finance／HQ）</span>
+      <span><b>崗位</b>　22 個職能崗位，各司其職</span>
+      <span><b>扁平制</b>　工序先後唔等於階級，全部直接對你</span>
+    </div>
+    <div class="block" style="--c:var(--hq)">
+      <h3><span class="dot" style="background:var(--hq)"></span>總部 <small>HQ · 3 個崗位</small></h3>
+      <p class="desc">唔做內容，負責「派工、盯進度、問清需求」，令全公司唔會走錯方向。</p>
+      <div class="roles">
+        <div class="role" style="--c:var(--hq)"><span class="num">HQ-01</span><h4>統籌派工</h4><p>拆解目標、分派部門、跟進驗收、對外統一口徑。</p></div>
+        <div class="role" style="--c:var(--hq)"><span class="num">HQ-02</span><h4>秘書／HR</h4><p>提醒到期與卡點、查崗匯報、催辦升級；唔代拍板。</p></div>
+        <div class="role" style="--c:var(--hq)"><span class="num">HQ-03</span><h4>需求逼問</h4><p>開工前一次問清範圍、完成定義、驗收方法，寫成規格。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="block" style="--c:var(--m)">
+      <h3><span class="dot" style="background:var(--m)"></span>內容生產 <small>MARKETING · 10 個崗位</small></h3>
+      <p class="desc">由一個想法到成片、成文、成簡報、出街。所有對外內容都在這裡生產。</p>
+      <div class="roles">
+        <div class="role" style="--c:var(--m)"><span class="num">MKT-01</span><h4>剪片</h4><p>剪接、清 dead air、字幕、配樂、出片；片長與聲畫對齊驗收。</p></div>
+        <div class="role" style="--c:var(--m)"><span class="num">MKT-02</span><h4>口播</h4><p>口播稿整理、TTS 配音、Lipsync 出片、比例與嘴型驗收。</p></div>
+        <div class="role" style="--c:var(--m)"><span class="num">MKT-03</span><h4>數字人</h4><p>9:16 粵語數字人口播廣告：首幀、短片、對嘴、成本報價。</p></div>
+        <div class="role" style="--c:var(--m)"><span class="num">MKT-04</span><h4>短視頻</h4><p>長片揀精彩位、切 9:16、加字幕、出 Shorts、排程。</p></div>
+        <div class="role" style="--c:var(--m)"><span class="num">MKT-05</span><h4>普通話版</h4><p>粵語片逐句轉普通話：換聲、字幕逐字對齊、上 unlisted。</p></div>
+        <div class="role" style="--c:var(--m)"><span class="num">MKT-06</span><h4>PPT 簡報</h4><p>網頁版 PPT／.pptx、圖表、講稿備註、版面設計。</p></div>
+        <div class="role" style="--c:var(--m)"><span class="num">MKT-07</span><h4>做圖／海報</h4><p>海報、keyvisual、封面；GoMan 活動頁設定。</p></div>
+        <div class="role" style="--c:var(--m)"><span class="num">MKT-08</span><h4>Seminar 文案</h4><p>活動全套文字：標題、社交、Email、WhatsApp、排期表。</p></div>
+        <div class="role" style="--c:var(--m)"><span class="num">MKT-09</span><h4>頻道影片</h4><p>AI Shark 講故事頻道：分鏡、2D 動畫、上片。</p></div>
+        <div class="role" style="--c:var(--m)"><span class="num">MKT-10</span><h4>節慶影片</h4><p>農曆新年 FB 影片一條龍：腳本、出片、封面、文案。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="grid-3">
+      <div class="block" style="--c:var(--s);margin-bottom:0">
+        <h3><span class="dot" style="background:var(--s)"></span>客戶與發佈 <small>SALES</small></h3>
+        <p class="desc">3 個崗位</p>
+        <div class="roles" style="grid-template-columns:1fr">
+          <div class="role" style="--c:var(--s)"><h4>搵客 Email</h4><p>名單、睇網站、開發信、跟進；讀每日 pipeline 進度。</p></div>
+          <div class="role" style="--c:var(--s)"><h4>多渠道發佈</h4><p>一條片走完：GoMan 專欄、FB／IG／Threads／LinkedIn、WhatsApp 群發。</p></div>
+          <div class="role" style="--c:var(--s)"><h4>圖文發佈</h4><p>YouTube 上載、1:1 圖文帖、跨平台發佈、置頂留言稿。</p></div>
+        </div>
+      </div>
+      <div class="block" style="--c:var(--it);margin-bottom:0">
+        <h3><span class="dot" style="background:var(--it)"></span>技術 <small>IT</small></h3>
+        <p class="desc">3 個崗位</p>
+        <div class="roles" style="grid-template-columns:1fr">
+          <div class="role" style="--c:var(--it)"><h4>技術支援</h4><p>系統、工具、權限、出錯排查。</p></div>
+          <div class="role" style="--c:var(--it)"><h4>介面調整</h4><p>DSH 介面：加頁面、分頁、按鈕、整理 UI。</p></div>
+          <div class="role" style="--c:var(--it)"><h4>雲端管理</h4><p>Zo Computer：檔案、服務、網站、排程、已接駁 app。</p></div>
+        </div>
+      </div>
+      <div class="block" style="--c:var(--f);margin-bottom:0">
+        <h3><span class="dot" style="background:var(--f)"></span>財務 <small>FINANCE</small></h3>
+        <p class="desc">3 個崗位</p>
+        <div class="roles" style="grid-template-columns:1fr">
+          <div class="role" style="--c:var(--f)"><h4>會計記帳</h4><p>讀 WhatsApp 單據／訊息、開發票、對帳、月結、異常預警。</p></div>
+          <div class="role" style="--c:var(--f)"><h4>定價</h4><p>Package 分層、價位建議、改價 diff；你拍板。</p></div>
+          <div class="role" style="--c:var(--f)"><h4>報價</h4><p>報價書草案：Scope、逐項報價、工期、客戶確認稿。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
+    <div class="sec-k">HOW WORK FLOWS</div>
+    <h2>工作點樣流轉</h2>
+    <p class="lead">唔係一堆工具各做各，而係一條條接得通的線；每一棒都有指定崗位負責。</p>
+    <div style="height:18px"></div>
+    <div class="flow">
+      <h3>① 內容一條龍（以一條片為例）</h3>
+      <div class="chain">
+        <span class="node hot">你講一句</span><span class="arr">→</span>
+        <span class="node">統籌派工</span><span class="arr">→</span>
+        <span class="node">內容製作<br>剪片／口播／數字人</span><span class="arr">→</span>
+        <span class="node">圖文發佈<br>YouTube 上載</span><span class="arr">→</span>
+        <span class="node">多渠道發佈<br>文章＋社交＋群發</span><span class="arr">→</span>
+        <span class="node hot">出街</span>
+      </div>
+      <p class="out">出街渠道：YouTube｜FB／IG／Threads／LinkedIn／X｜GoMan 專欄｜WhatsApp 59 群｜Email</p>
+    </div>
+    <div class="flow sales">
+      <h3>② 報價到收款（以客戶查詢為例）</h3>
+      <div class="chain">
+        <span class="node">需求逼問</span><span class="arr">→</span>
+        <span class="node">搵客 Email</span><span class="arr">→</span>
+        <span class="node">報價</span><span class="arr">→</span>
+        <span class="node hot">你拍板定價</span><span class="arr">→</span>
+        <span class="node">會計記帳<br>開發票</span><span class="arr">→</span>
+        <span class="node">對帳／收款</span>
+      </div>
+      <p class="out">報價、發票、對帳由財務接手；所有價錢由你親口確認。</p>
+    </div>
+    <div class="flow fin">
+      <h3>③ 活動一條線（以講座為例）</h3>
+      <div class="chain">
+        <span class="node">Seminar 文案</span><span class="arr">→</span>
+        <span class="node">做圖／海報</span><span class="arr">→</span>
+        <span class="node">GoMan 活動頁</span><span class="arr">→</span>
+        <span class="node">多渠道發佈</span><span class="arr">→</span>
+        <span class="node">WhatsApp 群發／Email</span><span class="arr">→</span>
+        <span class="node hot">當日提醒</span>
+      </div>
+      <p class="out">文案、圖片、活動頁、推廣、提醒，全部由同一條線接住。</p>
+    </div>
+    <div class="flow it">
+      <h3>④ 背後支撐</h3>
+      <div class="chain">
+        <span class="node">技術支援</span><span class="arr">＋</span>
+        <span class="node">介面調整</span><span class="arr">＋</span>
+        <span class="node">雲端管理</span>
+      </div>
+      <p class="out">支撐全公司電腦、工具、Server、介面；有事即修，唔使停產。</p>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
+    <div class="note">
+      <p><b>扁平制：</b>工序先後唔等於階級。全部員工都直接對你，唔使經層層轉達。</p>
+      <p><b>你出判斷，AI 出產能：</b>你決定方向、定價、對外承諾；員工負責執行、驗收、交數。</p>
+      <p><b>同一個介面：</b>22 個員工、10+ 條流水線，全部在同一個叫「DSH」的介面裡面，叫一聲就開工。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>LION AI LIMITED 獅子智能有限公司</span>
+    <span>lion88.ai ｜ bruce@lion88.ai</span>
+  </div>
+</footer>
+
+</body>
+</html>

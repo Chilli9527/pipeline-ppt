@@ -2,188 +2,261 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OPC 一人公司 · 組織架構圖（傳統公司架構 × 22 個 AI 員工）</title>
-<meta name="description" content="OPC 一人公司組織架構圖：創辦人、總部、四個部門，22 個 AI 員工崗位與職責。">
+<title>AI 一人公司 · OPC WORKFLOW · 組織 × 流水線</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#F6F2E8;color:#1E1B16;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Songti TC",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1920px;margin:0 auto;padding:0}
-  .scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  svg{display:block;width:100%;min-width:1180px;height:auto}
-  .hint{max-width:1920px;margin:0 auto;padding:10px 18px 18px;font-size:12px;color:#8B8474;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  @media print{
-    @page{size:1920px 1080px;margin:0}
-    body{background:#F6F2E8}
-    .hint{display:none}
-    svg{min-width:0;width:1920px}
-  }
+:root{
+  --navy:#1b2a6b; --ink:#2b3555; --dim:#8a94b8; --line:#e3e9f7;
+  --blue:#2563eb; --purple:#7c3aed; --green:#0f9d6a; --amber:#b8860b; --pink:#ec4899; --orange:#f59e0b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;background:#eef2fb}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(1200px 700px at 6% -4%, #dbe7ff, transparent 55%),
+             radial-gradient(1100px 700px at 96% 0%, #ece2ff, transparent 55%),
+             radial-gradient(1000px 700px at 2% 102%, #d9f4e6, transparent 55%),
+             linear-gradient(160deg,#f2f5ff,#f7f5ff 55%,#effaf3)}
+#board{width:1920px;padding:36px 44px 34px;position:relative}
+
+/* ── title ── */
+.titlewrap{position:relative;text-align:center;padding:8px 0 4px}
+.spray{position:absolute;top:34px;width:64px;height:14px;border-radius:8px}
+.spray i{position:absolute;height:14px;border-radius:8px;display:block}
+.spray.l{left:120px}.spray.r{right:120px;transform:scaleX(-1)}
+h1{font-size:64px;font-weight:900;letter-spacing:.01em;line-height:1}
+h1 .a{color:var(--navy)}h1 .b{color:var(--blue)}h1 .c{color:var(--purple)}
+.sub{margin-top:14px;font-size:26px;font-weight:800;color:#42507e}
+.sub .d{display:inline-block;width:13px;height:13px;border-radius:50%;margin:0 14px;vertical-align:2px}
+.sub .zh{font-weight:900}
+
+/* ── generic ── */
+.row{display:flex;gap:18px;align-items:stretch}
+.card{background:#fff;border:1.6px solid var(--line);border-radius:16px;box-shadow:0 4px 14px rgba(37,60,140,.06)}
+.mini{width:118px;padding:12px 10px;text-align:center;flex:0 0 auto}
+.mini .ic{font-size:30px}
+.mini .t{font-size:15.5px;font-weight:800;color:#333f66;margin-top:6px;line-height:1.3}
+.mini .s{font-size:12.5px;color:#8a94b8;font-weight:700;margin-top:3px}
+.arrow{align-self:center;color:#7f97d8;font-size:26px;font-weight:900;flex:0 0 auto}
+.start{border:2px solid #59c99a;background:#e9f9f1;border-radius:16px;width:176px;text-align:center;padding:14px 10px;flex:0 0 auto}
+.start .h{font-size:13px;font-weight:900;letter-spacing:.1em;color:#0c8f5c}
+.start .em{font-size:34px;margin:6px 0 4px}
+.start .t{font-size:14.5px;font-weight:800;color:#1f7a54;line-height:1.35}
+.router{border:2.5px solid #f2c94c;background:#fff6dc;border-radius:16px;padding:14px 20px;text-align:center;min-width:250px;flex:0 0 auto}
+.router .h{font-size:15px;font-weight:900;letter-spacing:.08em;color:#8a6d1f}
+.router .em{font-size:36px;margin:6px 0 2px}
+.router .t{font-size:16px;font-weight:900;color:#7a5c12}
+.router .s{font-size:13px;font-weight:800;color:#a8862e;margin-top:3px}
+.note{border:2px solid #f5d76e;background:#fff9e6;border-radius:16px;padding:14px 18px;max-width:480px;flex:1}
+.note .h{font-size:15px;font-weight:900;color:#8a6d1f;line-height:1.4}
+.note .s{font-size:13.5px;font-weight:700;color:#7c6a35;margin-top:6px;line-height:1.5}
+
+/* ── org team (workflow style) ── */
+.org{margin-top:18px;border:1.8px solid #c9d9f8;background:#f4f8ff;border-radius:20px;padding:18px 20px 20px}
+.org .oh{font-size:21px;font-weight:900;letter-spacing:.06em;color:#2b4a9e;display:flex;align-items:center;gap:12px}
+.org .os{font-size:13.5px;font-weight:700;color:#7d8cb5;margin:6px 0 14px 2px}
+.dept{border-radius:16px;padding:14px 16px 16px;border:1.6px solid;margin-bottom:14px}
+.deptrow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.deptrow .dept{margin-bottom:0}
+.dept .dh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dept .dn{font-size:19px;font-weight:900;color:#243055}
+.dept .de{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:#8a94b8}
+.dept .dc{margin-left:auto;font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.rgrid{display:grid;gap:10px}
+.rgrid.c5{grid-template-columns:repeat(5,1fr)}
+.rgrid.c1{grid-template-columns:1fr}
+.rcard{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.4px solid #e3e9f7;border-radius:12px;padding:10px 12px;box-shadow:0 2px 8px rgba(37,60,140,.05)}
+.rcard .ri{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto}
+.rcard .rb{min-width:0}
+.rcard .rn{font-size:15.5px;font-weight:900;color:#333f66;line-height:1.3;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rcard .ag{font-size:10.5px;font-weight:800;color:#8a94b8;background:#f2f5fc;border:1px solid #e3e9f7;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.rcard .rd{font-size:12.3px;font-weight:700;color:#67719a;line-height:1.45;margin-top:3px}
+
+/* ── tools panel ── */
+.toolszone{display:flex;gap:18px;margin-top:16px}
+.tools{background:#eaf1ff;border:1.6px solid #c9d9f8;border-radius:18px;padding:16px 18px;flex:1}
+.tools .h{text-align:center;font-size:16px;font-weight:900;letter-spacing:.14em;color:#3d5aa8;margin-bottom:12px}
+.toolgrid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.tcard{background:#fff;border:1.6px solid var(--line);border-radius:14px;width:150px;padding:12px 8px;text-align:center}
+.tcard .bi{width:46px;height:46px;border-radius:12px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:900}
+.tcard .t{font-size:15px;font-weight:900;color:#333f66}
+.tcard .s{font-size:12.5px;font-weight:700;color:#8a94b8;margin-top:2px}
+.memcard{width:170px;text-align:center;padding:16px 12px;flex:0 0 auto}
+.memcard .ic{font-size:32px}
+.memcard .t{font-size:15.5px;font-weight:900;color:#333f66;margin-top:6px}
+.memcard .s{font-size:12.5px;color:#8a94b8;font-weight:700;margin-top:3px}
+
+/* ── approve / publish ── */
+.approvezone{display:flex;gap:16px;margin-top:16px;align-items:center}
+.approve{border:1.6px solid var(--line);border-radius:16px;overflow:hidden;width:300px;flex:0 0 auto;background:#fff}
+.approve .h{background:#e9f9f1;font-size:14.5px;font-weight:900;color:#0c8f5c;text-align:center;padding:10px 8px;letter-spacing:.04em}
+.approve .b{padding:14px;text-align:center}
+.approve .em{font-size:34px}
+.approve .t{font-size:14.5px;font-weight:900;color:#333f66;margin-top:6px}
+.approve .s{font-size:12.5px;font-weight:700;color:#0c8f5c;margin-top:8px}
+.publish{background:#f3e8ff;border:1.6px solid #cbb2f2;border-radius:16px;width:250px;text-align:center;padding:16px 14px;flex:0 0 auto}
+.publish .h{font-size:14.5px;font-weight:900;color:#6d28d9;letter-spacing:.06em;line-height:1.4}
+.publish .hub{font-size:40px;margin:8px 0 4px}
+.publish .s{font-size:12.5px;font-weight:800;color:#8b5cf6}
+.plist{width:330px;padding:14px 16px;flex:0 0 auto}
+.plist .h{font-size:13.5px;font-weight:900;letter-spacing:.12em;color:#7a5c12;margin-bottom:10px;text-align:center}
+.prow{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px}
+.prow:nth-child(even){background:#fbfcff}
+.prow .bi{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:900;flex:0 0 auto}
+.prow .t{font-size:15px;font-weight:800;color:#333f66}
+
+/* ── factory ── */
+.factory{margin-top:16px;border:1.8px solid #efe3c0;background:#fffdf6;border-radius:20px;padding:18px 22px}
+.factory .h{font-size:21px;font-weight:900;letter-spacing:.1em;color:#b07d10;display:flex;align-items:center;gap:12px}
+.lanerow{display:flex;align-items:center;gap:12px;padding:9px 6px;border-bottom:1.5px dashed #eee4c8;margin-top:6px}
+.lanerow:last-child{border-bottom:0}
+.lnum{width:34px;height:34px;border-radius:50%;color:#fff;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.lname{font-size:19px;font-weight:900;color:var(--navy);width:225px;flex:0 0 auto}
+.lagent{font-size:13.5px;font-weight:800;color:#b07d10;background:#fff6dc;border:1.5px solid #f2dfa0;border-radius:999px;padding:4px 12px;flex:0 0 auto}
+.lsteps{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lstep{background:#fff;border:1.5px solid #dfe6f7;border-radius:9px;padding:4px 10px;font-size:13.5px;font-weight:800;color:#42507e;white-space:nowrap}
+.larr{color:#93b4f5;font-size:15px;font-weight:900}
+
+/* ── footer ── */
+.bfoot{margin-top:16px;text-align:center;font-size:12.5px;font-weight:700;color:#8a94b8;letter-spacing:.03em}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="scroller">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-labelledby="opc-org-chart-title opc-org-chart-desc">
-<title id="opc-org-chart-title">OPC 一人公司組織架構圖</title>
-<desc id="opc-org-chart-desc">傳統公司架構圖：布Sir 為創辦人，下設總部（統籌派工、秘書／HR、需求逼問）及內容生產、客戶與發佈、技術、財務四個部門，共 22 個 AI 員工崗位與職責。</desc>
-<rect width="1920" height="1080" fill="#F6F2E8"/>
-<text x="64" y="64" font-size="11.5" fill="#A67C1A" font-weight="700" letter-spacing="3">LION AI · OPC ONE PERSON COMPANY</text>
-<text x="64" y="108" font-size="42" fill="#1E1B16" font-weight="800">OPC 一人公司 · 組織架構圖</text>
-<text x="64" y="140" font-size="15" fill="#6F685B" font-weight="500">傳統公司架構，由 22 個 AI 員工代替真人　｜　4 個部門 ＋ 1 個總部　｜　你出判斷，AI 出產能</text>
-<text x="1856" y="64" font-size="11.5" fill="#6F685B" font-weight="500" text-anchor="end" letter-spacing="1">2026-12-28</text>
-<path d="M960,264 L960,284 L480,284 L480,304" fill="none" stroke="#A79E89" stroke-width="2" stroke-linecap="square"/>
-<path d="M960,284 L960,304" fill="none" stroke="#A79E89" stroke-width="2" stroke-linecap="square"/>
-<path d="M960,284 L1440,284 L1440,304" fill="none" stroke="#A79E89" stroke-width="2" stroke-linecap="square"/>
-<path d="M960,372 L960,392 L492,392 L492,412" fill="none" stroke="#A79E89" stroke-width="2" stroke-linecap="square"/>
-<path d="M1104,392 L1104,412" fill="none" stroke="#A79E89" stroke-width="2" stroke-linecap="square"/>
-<path d="M1416,392 L1416,412" fill="none" stroke="#A79E89" stroke-width="2" stroke-linecap="square"/>
-<path d="M1728,392 L1728,412" fill="none" stroke="#A79E89" stroke-width="2" stroke-linecap="square"/>
-<rect x="760" y="196" width="400" height="68" rx="6" fill="#1E1B16" stroke="#1E1B16" stroke-width="1.2"/>
-<text x="960" y="226" font-size="21" fill="#F6EBCB" font-weight="800" text-anchor="middle">布Sir · Bruce Lam</text>
-<text x="960" y="249" font-size="12" fill="#CDBF9E" font-weight="500" text-anchor="middle" letter-spacing="0.5">創辦人 · 最終決策（你）</text>
-<rect x="330" y="304" width="300" height="68" rx="6" fill="#FFFDF9" stroke="#DCD3BF" stroke-width="1.2"/>
-<text x="480" y="335" font-size="17.5" fill="#1E1B16" font-weight="700" text-anchor="middle">秘書／HR</text>
-<text x="480" y="357" font-size="11.5" fill="#6F685B" font-weight="500" text-anchor="middle">提醒・查崗・催辦升級</text>
-<rect x="810" y="304" width="300" height="68" rx="6" fill="#C9A227" stroke="#B08A1E" stroke-width="1.2"/>
-<text x="960" y="335" font-size="17.5" fill="#1A1508" font-weight="800" text-anchor="middle">統籌派工 · 總經理</text>
-<text x="960" y="357" font-size="11.5" fill="#3A2E0A" font-weight="500" text-anchor="middle">派工・驗收・對外決定</text>
-<rect x="1290" y="304" width="300" height="68" rx="6" fill="#FFFDF9" stroke="#DCD3BF" stroke-width="1.2"/>
-<text x="1440" y="335" font-size="17.5" fill="#1E1B16" font-weight="700" text-anchor="middle">需求逼問</text>
-<text x="1440" y="357" font-size="11.5" fill="#6F685B" font-weight="500" text-anchor="middle">開工前問清・寫規格</text>
-<rect x="48" y="412" width="888" height="628" rx="10" fill="#FCFAF5" stroke="#DCD3BF" stroke-width="1.4"/>
-<path d="M56,412 L928,412" stroke="#A67C1A" stroke-width="4" stroke-linecap="round"/>
-<text x="68" y="446" font-size="19" fill="#1E1B16" font-weight="800">內容生產部</text>
-<text x="68" y="466" font-size="10.5" fill="#6F685B" font-weight="700" letter-spacing="1.6">MARKETING</text>
-<text x="916" y="446" font-size="11" fill="#6F685B" font-weight="500" text-anchor="end">10 個 AI 員工</text>
-<rect x="64" y="490" width="422" height="101" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="64" y="490" width="3" height="101" fill="#A67C1A" opacity="0.85"/>
-<text x="80" y="520" font-size="17" fill="#1E1B16" font-weight="800">剪片</text>
-<text x="472" y="512" font-size="9" fill="#A67C1A" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="80" y="547" font-size="12.5" fill="#6F685B" font-weight="500">剪接・清 dead air・字幕・配樂・出片</text>
-<rect x="498" y="490" width="422" height="101" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="498" y="490" width="3" height="101" fill="#A67C1A" opacity="0.85"/>
-<text x="514" y="520" font-size="17" fill="#1E1B16" font-weight="800">口播</text>
-<text x="906" y="512" font-size="9" fill="#A67C1A" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="514" y="547" font-size="12.5" fill="#6F685B" font-weight="500">口播稿・TTS 配音・Lipsync 出片</text>
-<rect x="64" y="598" width="422" height="101" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="64" y="598" width="3" height="101" fill="#A67C1A" opacity="0.85"/>
-<text x="80" y="628" font-size="17" fill="#1E1B16" font-weight="800">數字人</text>
-<text x="472" y="620" font-size="9" fill="#A67C1A" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="80" y="655" font-size="12.5" fill="#6F685B" font-weight="500">9:16 粵語數字人口播廣告（首幀→影片→對嘴）</text>
-<rect x="498" y="598" width="422" height="101" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="498" y="598" width="3" height="101" fill="#A67C1A" opacity="0.85"/>
-<text x="514" y="628" font-size="17" fill="#1E1B16" font-weight="800">短視頻</text>
-<text x="906" y="620" font-size="9" fill="#A67C1A" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="514" y="655" font-size="12.5" fill="#6F685B" font-weight="500">長片揀精彩位・切 9:16・加字幕・排程</text>
-<rect x="64" y="706" width="422" height="101" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="64" y="706" width="3" height="101" fill="#A67C1A" opacity="0.85"/>
-<text x="80" y="736" font-size="17" fill="#1E1B16" font-weight="800">普通話版</text>
-<text x="472" y="728" font-size="9" fill="#A67C1A" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="80" y="763" font-size="12.5" fill="#6F685B" font-weight="500">粵語片逐句轉普通話：換聲＋字幕</text>
-<rect x="498" y="706" width="422" height="101" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="498" y="706" width="3" height="101" fill="#A67C1A" opacity="0.85"/>
-<text x="514" y="736" font-size="17" fill="#1E1B16" font-weight="800">PPT 簡報</text>
-<text x="906" y="728" font-size="9" fill="#A67C1A" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="514" y="763" font-size="12.5" fill="#6F685B" font-weight="500">網頁版 PPT／.pptx・圖表・講稿備註</text>
-<rect x="64" y="814" width="422" height="101" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="64" y="814" width="3" height="101" fill="#A67C1A" opacity="0.85"/>
-<text x="80" y="844" font-size="17" fill="#1E1B16" font-weight="800">做圖／海報</text>
-<text x="472" y="836" font-size="9" fill="#A67C1A" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="80" y="871" font-size="12.5" fill="#6F685B" font-weight="500">海報・keyvisual・封面；GoMan 活動頁設定</text>
-<rect x="498" y="814" width="422" height="101" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="498" y="814" width="3" height="101" fill="#A67C1A" opacity="0.85"/>
-<text x="514" y="844" font-size="17" fill="#1E1B16" font-weight="800">Seminar 文案</text>
-<text x="906" y="836" font-size="9" fill="#A67C1A" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="514" y="871" font-size="12.5" fill="#6F685B" font-weight="500">活動全套文字：社交・Email・WhatsApp・排期</text>
-<rect x="64" y="922" width="422" height="101" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="64" y="922" width="3" height="101" fill="#A67C1A" opacity="0.85"/>
-<text x="80" y="952" font-size="17" fill="#1E1B16" font-weight="800">頻道影片</text>
-<text x="472" y="944" font-size="9" fill="#A67C1A" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="80" y="979" font-size="12.5" fill="#6F685B" font-weight="500">AI Shark 講故事頻道：分鏡・動畫・上片</text>
-<rect x="498" y="922" width="422" height="101" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="498" y="922" width="3" height="101" fill="#A67C1A" opacity="0.85"/>
-<text x="514" y="952" font-size="17" fill="#1E1B16" font-weight="800">節慶影片</text>
-<text x="906" y="944" font-size="9" fill="#A67C1A" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="514" y="979" font-size="12.5" fill="#6F685B" font-weight="500">農曆新年 FB 影片：腳本・出片・封面・文案</text>
-<rect x="960" y="412" width="288" height="628" rx="10" fill="#FCFAF5" stroke="#DCD3BF" stroke-width="1.4"/>
-<path d="M968,412 L1240,412" stroke="#BF6336" stroke-width="4" stroke-linecap="round"/>
-<text x="980" y="446" font-size="19" fill="#1E1B16" font-weight="800">客戶與發佈部</text>
-<text x="980" y="466" font-size="10.5" fill="#6F685B" font-weight="700" letter-spacing="1.6">SALES</text>
-<text x="1228" y="446" font-size="11" fill="#6F685B" font-weight="500" text-anchor="end">3 個 AI 員工</text>
-<rect x="976" y="490" width="256" height="172" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="976" y="490" width="3" height="172" fill="#BF6336" opacity="0.85"/>
-<text x="992" y="520" font-size="17" fill="#1E1B16" font-weight="800">搵客 Email</text>
-<text x="1218" y="512" font-size="9" fill="#BF6336" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="992" y="547" font-size="12.5" fill="#6F685B" font-weight="500">名單・睇網站・開發信・跟進</text>
-<text x="992" y="567" font-size="12.5" fill="#6F685B" font-weight="500">讀 Zo 每日 pipeline 進度</text>
-<rect x="976" y="671" width="256" height="172" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="976" y="671" width="3" height="172" fill="#BF6336" opacity="0.85"/>
-<text x="992" y="701" font-size="17" fill="#1E1B16" font-weight="800">多渠道發佈</text>
-<text x="1218" y="693" font-size="9" fill="#BF6336" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="992" y="728" font-size="12.5" fill="#6F685B" font-weight="500">GoMan 專欄・FB／IG／</text>
-<text x="992" y="748" font-size="12.5" fill="#6F685B" font-weight="500">Threads／LinkedIn</text>
-<text x="992" y="768" font-size="12.5" fill="#6F685B" font-weight="500">WhatsApp 群發</text>
-<rect x="976" y="852" width="256" height="172" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="976" y="852" width="3" height="172" fill="#BF6336" opacity="0.85"/>
-<text x="992" y="882" font-size="17" fill="#1E1B16" font-weight="800">圖文發佈</text>
-<text x="1218" y="874" font-size="9" fill="#BF6336" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="992" y="909" font-size="12.5" fill="#6F685B" font-weight="500">YouTube 上載・1:1 圖文帖</text>
-<text x="992" y="929" font-size="12.5" fill="#6F685B" font-weight="500">跨平台發佈・置頂留言稿</text>
-<rect x="1272" y="412" width="288" height="628" rx="10" fill="#FCFAF5" stroke="#DCD3BF" stroke-width="1.4"/>
-<path d="M1280,412 L1552,412" stroke="#3F6FA3" stroke-width="4" stroke-linecap="round"/>
-<text x="1292" y="446" font-size="19" fill="#1E1B16" font-weight="800">技術部</text>
-<text x="1292" y="466" font-size="10.5" fill="#6F685B" font-weight="700" letter-spacing="1.6">IT</text>
-<text x="1540" y="446" font-size="11" fill="#6F685B" font-weight="500" text-anchor="end">3 個 AI 員工</text>
-<rect x="1288" y="490" width="256" height="172" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="1288" y="490" width="3" height="172" fill="#3F6FA3" opacity="0.85"/>
-<text x="1304" y="520" font-size="17" fill="#1E1B16" font-weight="800">技術支援</text>
-<text x="1530" y="512" font-size="9" fill="#3F6FA3" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="1304" y="547" font-size="12.5" fill="#6F685B" font-weight="500">系統・工具・權限・出錯排查</text>
-<rect x="1288" y="671" width="256" height="172" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="1288" y="671" width="3" height="172" fill="#3F6FA3" opacity="0.85"/>
-<text x="1304" y="701" font-size="17" fill="#1E1B16" font-weight="800">介面調整</text>
-<text x="1530" y="693" font-size="9" fill="#3F6FA3" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="1304" y="728" font-size="12.5" fill="#6F685B" font-weight="500">DSH 介面：加頁面・分頁</text>
-<text x="1304" y="748" font-size="12.5" fill="#6F685B" font-weight="500">按鈕・整理 UI</text>
-<rect x="1288" y="852" width="256" height="172" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="1288" y="852" width="3" height="172" fill="#3F6FA3" opacity="0.85"/>
-<text x="1304" y="882" font-size="17" fill="#1E1B16" font-weight="800">雲端管理</text>
-<text x="1530" y="874" font-size="9" fill="#3F6FA3" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="1304" y="909" font-size="12.5" fill="#6F685B" font-weight="500">Zo Computer：檔案・服務</text>
-<text x="1304" y="929" font-size="12.5" fill="#6F685B" font-weight="500">網站・排程・已接駁 app</text>
-<rect x="1584" y="412" width="288" height="628" rx="10" fill="#FCFAF5" stroke="#DCD3BF" stroke-width="1.4"/>
-<path d="M1592,412 L1864,412" stroke="#3F8565" stroke-width="4" stroke-linecap="round"/>
-<text x="1604" y="446" font-size="19" fill="#1E1B16" font-weight="800">財務部</text>
-<text x="1604" y="466" font-size="10.5" fill="#6F685B" font-weight="700" letter-spacing="1.6">FINANCE</text>
-<text x="1852" y="446" font-size="11" fill="#6F685B" font-weight="500" text-anchor="end">3 個 AI 員工</text>
-<rect x="1600" y="490" width="256" height="172" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="1600" y="490" width="3" height="172" fill="#3F8565" opacity="0.85"/>
-<text x="1616" y="520" font-size="17" fill="#1E1B16" font-weight="800">會計記帳</text>
-<text x="1842" y="512" font-size="9" fill="#3F8565" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="1616" y="547" font-size="12.5" fill="#6F685B" font-weight="500">讀 WhatsApp 單據／訊息</text>
-<text x="1616" y="567" font-size="12.5" fill="#6F685B" font-weight="500">開發票・對帳・月結</text>
-<text x="1616" y="587" font-size="12.5" fill="#6F685B" font-weight="500">異常預警</text>
-<rect x="1600" y="671" width="256" height="172" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="1600" y="671" width="3" height="172" fill="#3F8565" opacity="0.85"/>
-<text x="1616" y="701" font-size="17" fill="#1E1B16" font-weight="800">定價</text>
-<text x="1842" y="693" font-size="9" fill="#3F8565" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="1616" y="728" font-size="12.5" fill="#6F685B" font-weight="500">Package 分層・價位建議</text>
-<text x="1616" y="748" font-size="12.5" fill="#6F685B" font-weight="500">改價 diff</text>
-<rect x="1600" y="852" width="256" height="172" rx="5" fill="#FFFDF9" stroke="#E3DAC6" stroke-width="1.1"/>
-<rect x="1600" y="852" width="3" height="172" fill="#3F8565" opacity="0.85"/>
-<text x="1616" y="882" font-size="17" fill="#1E1B16" font-weight="800">報價</text>
-<text x="1842" y="874" font-size="9" fill="#3F8565" font-weight="700" text-anchor="end" letter-spacing="1.4">AI</text>
-<text x="1616" y="909" font-size="12.5" fill="#6F685B" font-weight="500">報價書：Scope・逐項報價</text>
-<text x="1616" y="929" font-size="12.5" fill="#6F685B" font-weight="500">工期・客戶確認稿</text>
-<line x1="64" y1="1058" x2="1856" y2="1058" stroke="#DCD3BF" stroke-width="1"/>
-<text x="64" y="1074" font-size="11" fill="#6F685B" font-weight="500">LION AI LIMITED 獅子智能有限公司 · lion88.ai</text>
-<text x="1856" y="1074" font-size="11" fill="#6F685B" font-weight="500" text-anchor="end">扁平制：工序先後唔等於階級｜全部 AI 員工直接對你</text>
-</svg>
+<div id="board">
+
+  <!-- ══ title ══ -->
+  <div class="titlewrap">
+    <div class="spray l"><i style="left:0;width:26px;background:#f2c94c;transform:rotate(-18deg)"></i><i style="left:20px;top:14px;width:34px;background:#7c3aed;transform:rotate(-8deg)"></i></div>
+    <div class="spray r"><i style="left:0;width:26px;background:#f2c94c;transform:rotate(18deg)"></i><i style="left:20px;top:14px;width:34px;background:#22b573;transform:rotate(8deg)"></i></div>
+    <h1><span class="a">AI 一人公司</span> <span class="b">OPC</span> <span class="c">WORKFLOW</span></h1>
+    <div class="sub">
+      <span class="zh">派工</span><span class="d" style="background:#22b573"></span>
+      <span class="zh">部門</span><span class="d" style="background:#f2c94c"></span>
+      <span class="zh">流水線</span><span class="d" style="background:#7c3aed"></span>
+      <span class="zh">審批</span><span class="d" style="background:#2563eb"></span>
+      <span class="zh">出街</span>
+    </div>
   </div>
-  <div class="hint">
-    <span>LION AI · OPC 一人公司｜4 部門 ＋ 總部｜22 個 AI 員工</span>
-    <span>你出判斷，AI 出產能。</span>
+
+  <!-- ══ row 1 : start → router → chain ══ -->
+  <div class="row" style="margin-top:16px">
+    <div class="start">
+      <div class="h">START HERE</div>
+      <div class="em">🧑‍💼</div>
+      <div class="t">你派任務<br>布Sir · 創辦人 · 最終決策</div>
+    </div>
+    <span class="arrow">➜</span>
+    <div class="router">
+      <div class="h">AI ROUTER AGENT</div>
+      <div class="em">🤖</div>
+      <div class="t">阿強 · CEO Agent</div>
+      <div class="s">統籌派工 · 調度 22 個 AI 崗位</div>
+    </div>
+    <span class="arrow">➜</span>
+    <div class="card mini"><div class="ic">📁</div><div class="t">任務收料</div><div class="s">料齊先開工</div></div>
+    <span class="arrow">➜</span>
+    <div class="card mini"><div class="ic">📂</div><div class="t">攞素材</div><div class="s">from 你的雲端</div></div>
+    <span class="arrow">➜</span>
+    <div class="card mini"><div class="ic">🧾</div><div class="t">拆步驟</div><div class="s">Extract as JSON</div></div>
+    <div class="note">
+      <div class="h">⭐ 8 條線全開，帳號權限預先開好</div>
+      <div class="s">每條線交付：已跑通嘅流水線＋一頁說明＋你自己個帳號權限；帳號齊嘅話每條 2–4 個鐘交付，出街前布Sir 親自驗收。</div>
+    </div>
   </div>
+
+  <!-- ══ org team : 4 depts + HQ × 22 AI roles ══ -->
+  <div class="org"><div class="oh">🦁 AI LION AGENT TEAM · 4 個部門 ＋ 總部 · 22 個 AI 崗位</div><div class="os">扁平制：工序先後唔等於階級｜全部 AI 崗位直接對你（創辦人）｜你出判斷，AI 出產能</div><div class="dept" style="background:#eef4ff;border-color:#c9d9f8"><div class="dh"><span class="dn">內容生產部</span><span class="de">CONTENT PRODUCTION</span><span class="dc" style="background:#2563eb1a;color:#2563eb">10 個 AI 崗位</span></div><div class="rgrid c5"><div class="rcard"><span class="ri" style="background:#2563eb1a;color:#2563eb">✂️</span><div class="rb"><div class="rn">剪片<span class="ag">阿梅·剪片</span></div><div class="rd">剪接、清 dead air、字幕、配樂、出片</div></div></div><div class="rcard"><span class="ri" style="background:#2563eb1a;color:#2563eb">🎙️</span><div class="rb"><div class="rn">口播<span class="ag">秋香姐·口播</span></div><div class="rd">口播稿、TTS、Lipsync、出片</div></div></div><div class="rcard"><span class="ri" style="background:#2563eb1a;color:#2563eb">🎭</span><div class="rb"><div class="rn">數字人<span class="ag">阿漆阿7·數字人</span></div><div class="rd">9:16 粵語數字人口播廣告</div></div></div><div class="rcard"><span class="ri" style="background:#2563eb1a;color:#2563eb">⚡</span><div class="rb"><div class="rn">短視頻<span class="ag">西門吹雪·Shorts</span></div><div class="rd">長片 → 9:16 Shorts、字幕、排程</div></div></div><div class="rcard"><span class="ri" style="background:#2563eb1a;color:#2563eb">🗣️</span><div class="rb"><div class="rn">普通話版<span class="ag">黃金右腳·yt視頻轉普通話</span></div><div class="rd">粵語 → 普通話換聲＋字幕</div></div></div><div class="rcard"><span class="ri" style="background:#2563eb1a;color:#2563eb">📊</span><div class="rb"><div class="rn">PPT 簡報<span class="ag">金水·PPT/Video</span></div><div class="rd">網頁版 PPT／.pptx、圖表、講稿</div></div></div><div class="rcard"><span class="ri" style="background:#2563eb1a;color:#2563eb">🎨</span><div class="rb"><div class="rn">做圖／海報<span class="ag">三叔·做圖GoMan</span></div><div class="rd">海報、keyvisual、封面、GoMan 活動頁</div></div></div><div class="rcard"><span class="ri" style="background:#2563eb1a;color:#2563eb">✍️</span><div class="rb"><div class="rn">Seminar 文案<span class="ag">石榴姐·Seminar文案</span></div><div class="rd">活動全套文案（社交／Email／WhatsApp）</div></div></div><div class="rcard"><span class="ri" style="background:#2563eb1a;color:#2563eb">🦈</span><div class="rb"><div class="rn">頻道影片<span class="ag">醬爆·AI Shark</span></div><div class="rd">AI Shark 講故事頻道：分鏡、動畫、上片</div></div></div><div class="rcard"><span class="ri" style="background:#2563eb1a;color:#2563eb">🧧</span><div class="rb"><div class="rn">節慶影片<span class="ag">斷水流師兄·CNY片</span></div><div class="rd">農曆新年 FB 影片一條龍</div></div></div></div></div><div class="deptrow"><div class="dept" style="background:#fff8e4;border-color:#f0d98a"><div class="dh"><span class="dn">總部 HQ</span><span class="de">HEADQUARTERS</span><span class="dc" style="background:#b8860b1a;color:#b8860b">3 個 AI 崗位</span></div><div class="rgrid c1"><div class="rcard"><span class="ri" style="background:#b8860b1a;color:#b8860b">📋</span><div class="rb"><div class="rn">秘書／HR<span class="ag">阿發·秘書HR</span></div><div class="rd">提醒、匯報、查崗、催辦升級</div></div></div><div class="rcard"><span class="ri" style="background:#b8860b1a;color:#b8860b">👑</span><div class="rb"><div class="rn">統籌派工<span class="ag">阿強·CEO</span></div><div class="rd">拆工、派工、驗收、對外決定</div></div></div><div class="rcard"><span class="ri" style="background:#b8860b1a;color:#b8860b">🔦</span><div class="rb"><div class="rn">需求逼問<span class="ag">太陽能電筒·搵料</span></div><div class="rd">開工前逼問需求、寫規格</div></div></div></div></div><div class="dept" style="background:#eafaf3;border-color:#b5e6d1"><div class="dh"><span class="dn">客戶與發佈部</span><span class="de">SALES &amp; PUBLISHING</span><span class="dc" style="background:#0f9d6a1a;color:#0f9d6a">3 個 AI 崗位</span></div><div class="rgrid c1"><div class="rcard"><span class="ri" style="background:#0f9d6a1a;color:#0f9d6a">📧</span><div class="rb"><div class="rn">搵客 Email<span class="ag">金槍人·email流水線</span></div><div class="rd">讀 Zo 搵客 pipeline、出進度報告</div></div></div><div class="rcard"><span class="ri" style="background:#0f9d6a1a;color:#0f9d6a">📤</span><div class="rb"><div class="rn">多渠道發佈<span class="ag">奔雷手文泰·發布</span></div><div class="rd">GoMan 專欄、社交 4 平台、WhatsApp 群發</div></div></div><div class="rcard"><span class="ri" style="background:#0f9d6a1a;color:#0f9d6a">🖼️</span><div class="rb"><div class="rn">圖文發佈<span class="ag">陸小鳳-文案及媒體發佈</span></div><div class="rd">YouTube 上載、1:1 圖文、跨平台發佈、置頂留言稿</div></div></div></div></div><div class="dept" style="background:#f4eeff;border-color:#d6c2f5"><div class="dh"><span class="dn">技術部</span><span class="de">TECH</span><span class="dc" style="background:#7c3aed1a;color:#7c3aed">3 個 AI 崗位</span></div><div class="rgrid c1"><div class="rcard"><span class="ri" style="background:#7c3aed1a;color:#7c3aed">🔧</span><div class="rb"><div class="rn">技術支援<span class="ag">火雞姐·技術</span></div><div class="rd">系統／工具／權限／出錯排查</div></div></div><div class="rcard"><span class="ri" style="background:#7c3aed1a;color:#7c3aed">🖥️</span><div class="rb"><div class="rn">介面調整<span class="ag">包租公·搵料/介面</span></div><div class="rd">DSH 介面：加頁面、分頁、按鈕、整理 UI</div></div></div><div class="rcard"><span class="ri" style="background:#7c3aed1a;color:#7c3aed">☁️</span><div class="rb"><div class="rn">雲端管理<span class="ag">阿成·GEO</span></div><div class="rd">Zo Computer：檔案、服務、網站、排程、已接駁 app</div></div></div></div></div><div class="dept" style="background:#fff2ea;border-color:#f6cdb4"><div class="dh"><span class="dn">財務部</span><span class="de">FINANCE</span><span class="dc" style="background:#c2410c1a;color:#c2410c">3 個 AI 崗位</span></div><div class="rgrid c1"><div class="rcard"><span class="ri" style="background:#c2410c1a;color:#c2410c">🧾</span><div class="rb"><div class="rn">會計記帳<span class="ag">阿麗-會計</span></div><div class="rd">讀 WhatsApp 單據／訊息、開發票、對帳、月結、異常預警</div></div></div><div class="rcard"><span class="ri" style="background:#c2410c1a;color:#c2410c">🏷️</span><div class="rb"><div class="rn">定價<span class="ag">阿珍·定價</span></div><div class="rd">Package 分層、價位建議、改價 diff</div></div></div><div class="rcard"><span class="ri" style="background:#c2410c1a;color:#c2410c">📄</span><div class="rb"><div class="rn">報價<span class="ag">灰熊·報價</span></div><div class="rd">報價書草案：Scope、逐項報價、工期、客戶確認稿</div></div></div></div></div></div></div>
+
+  <!-- ══ factory ══ -->
+  <div class="factory">
+    <div class="h">☀️ AI 流水線工廠 · CONTENT FACTORY</div>
+    <div id="lanes" style="margin-top:8px"></div>
+  </div>
+
+  <!-- ══ tools zone ══ -->
+  <div class="toolszone">
+    <div class="card memcard"><div class="ic">🧠</div><div class="t">第二大腦<br>RAG</div><div class="s">Agent Memory · 對話決策客戶資料沉澱</div></div>
+    <div class="tools">
+      <div class="h">AI AGENT TOOLS</div>
+      <div class="toolgrid" id="tools"></div>
+    </div>
+    <div class="card memcard"><div class="ic">🗂️</div><div class="t">流水線狀態<br>Buffer</div><div class="s">等你批 · 做緊 · 排隊 · 完成</div></div>
+  </div>
+
+  <!-- ══ approve / publish ══ -->
+  <div class="approvezone">
+    <div class="approve">
+      <div class="h">PREPARE APPROVAL AS HTML</div>
+      <div class="b">
+        <div class="em">📧</div>
+        <div class="t">準備審批 Email 內容</div>
+        <div class="s">金槍人 · Email 流水線</div>
+      </div>
+    </div>
+    <span class="arrow">➜</span>
+    <div class="approve">
+      <div class="h">✔ 審批先至出 APPROVE FIRST</div>
+      <div class="b">
+        <div class="em">📮</div>
+        <div class="t">Email 畀你批 · Is Approved?</div>
+        <div class="s">✅ 批咗 → 出 &nbsp;&nbsp;↩ 未批 → 改完再嚟</div>
+      </div>
+    </div>
+    <span class="arrow">➜</span>
+    <div class="publish">
+      <div class="h">AI 發佈路由<br>PUBLISHING ROUTER</div>
+      <div class="hub">🌐</div>
+      <div class="s">奔雷手文泰 · 發布</div>
+    </div>
+    <span class="arrow">➜</span>
+    <div class="card plist">
+      <div class="h">PUBLISH TO SOCIAL PLATFORMS</div>
+      <div id="plist"></div>
+    </div>
+  </div>
+
+  <div class="bfoot">LION AI LIMITED 獅子智能有限公司 · lion88.ai ｜ 你出判斷，AI 出產能 ｜ 2026-12-29</div>
+
 </div>
+
+<script>
+const BI = {
+  x:{bg:"#111",t:"𝕏"}, ig:{bg:"linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)",t:"◉"},
+  fb:{bg:"#1877f2",t:"f"}, li:{bg:"#0a66c2",t:"in"}, th:{bg:"#111",t:"@"},
+  yt:{bg:"#ff0000",t:"▶"}, wa:{bg:"#25d366",t:"☎"}
+};
+const TOOLS = [
+  ["x","X (Twitter)","Post"],["ig","Instagram","Post"],["fb","Facebook","Post"],["li","LinkedIn","Post"],
+  ["th","Threads","Post"],["yt","YouTube","Short"],["wa","WhatsApp","Broadcast"]
+];
+document.getElementById("tools").innerHTML = TOOLS.map(([k,t,s])=>{
+  const b = BI[k];
+  return `<div class="tcard"><div class="bi" style="background:${b.bg}">${b.t}</div><div class="t">${t}</div><div class="s">${s}</div></div>`;
+}).join("");
+
+const PLIST = [
+  ["ig","Instagram Post"],["fb","Facebook Post"],["li","LinkedIn Post"],
+  ["x","X (Twitter) Post"],["th","Threads Post"],["yt","YouTube Upload"],["wa","WhatsApp Broadcast"]
+];
+document.getElementById("plist").innerHTML = PLIST.map(([k,t])=>{
+  const b = BI[k];
+  return `<div class="prow"><span class="bi" style="background:${b.bg}">${b.t}</span><span class="t">${t}</span></div>`;
+}).join("");
+
+const LANES = [
+  ["#2563eb","一條片出齊所有平台","📤 奔雷手文泰","拍一條片|轉內文|抽圖|改文案|切換版本|發五平台|發 WhatsApp|上網站 Blog"],
+  ["#0f9d6a","AI 客戶開發","📧 金槍人","抓名單|AI 判斷|做兩個 Demo|寫 Email Script|審核|發送同追蹤|每日報告"],
+  ["#7c3aed","素材變內容","✍️ 石榴姐","收料|搵爆款|學你風格|改寫|寫文案|起標題|出圖|發社交媒體"],
+  ["#0891b2","每日自動搵料","🔍 金水","掃熱話|揀題目|搵素材|想標題|寫內文|出圖|審批|排程發佈"],
+  ["#f59e0b","活動流水線","🎪 三叔","開活動|出報名頁|寫文案|FB 廣告|Email 群發|群組通知|確認信|加日曆|提醒信|存檔覆盤"],
+  ["#e11d48","網站功能 · 建系統","🧱 阿成","會員系統|自動收款|點數|AI 出圖|內容中樞|錄音變文字|紀錄中心|一鍵發佈|活動報名|預約系統|技能模板|推薦分佣"],
+  ["#64748b","取代付費工具","🔧 火雞姐","列清單|計用量|揀替代|AI 重寫|匯出資料|備份|試行|取消訂閱"],
+  ["#ec4899","營運 YouTube Channel","🦁 阿漆","定題|寫稿|配音|出圖|出動畫|配樂＋字幕|剪接|上載"]
+];
+document.getElementById("lanes").innerHTML = LANES.map(([c,n,a,steps],i)=>{
+  const parts = steps.split("|");
+  const st = parts.map((s,j)=>`<span class="lstep">${s}</span>${j<parts.length-1?'<span class="larr">➜</span>':''}`).join("");
+  return `<div class="lanerow"><span class="lnum" style="background:${c}">${String(i+1).padStart(2,"0")}</span><span class="lname">${n}</span><span class="lagent">${a}</span><span class="lsteps">${st}</span></div>`;
+}).join("");
+</script>
 </body>
 </html>

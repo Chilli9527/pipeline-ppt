@@ -222,8 +222,8 @@ details.acc[open]>summary .chev{transform:rotate(180deg)}
 
 <script>
 const BI = { x:{bg:"#111",t:"𝕏"}, ig:{bg:"linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)",t:"◉"},
-  fb:{bg:"#1877f2",t:"f"}, li:{bg:"#0a66c2",t:"in"}, th:{bg:"#111",t:"@"}, yt:{bg:"#ff0000",t:"▶"}, wa:{bg:"#25d366",t:"☎"},
-  em:{bg:"#0b996e",t:"✉"}, fbad:{bg:"#1877f2",t:"📣"} };
+  fb:{bg:"#1877f2",t:"f"}, li:{bg:"#0a66c2",t:"in"}, th:{bg:"#111",t:"@"}, yt:{bg:"#ff0000",t:"▶"}, wa:{bg:"#25d366",t:"☎"}
+};
 document.getElementById("plist").innerHTML = [["ig","Instagram Post"],["fb","Facebook Post"],["li","LinkedIn Post"],["x","X (Twitter) Post"],["th","Threads Post"],["yt","YouTube Upload"],["wa","WhatsApp Broadcast"]]
   .map(([k,t])=>{const b=BI[k]; return `<div class="prow"><span class="bi" style="background:${b.bg}">${b.t}</span><span class="t">${t}</span></div>`;}).join("");
 

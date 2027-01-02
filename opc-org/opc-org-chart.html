@@ -10,13 +10,13 @@
   --blue:#2563eb; --purple:#7c3aed; --green:#0f9d6a; --amber:#b8860b; --pink:#ec4899; --orange:#f59e0b;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1920px;background:#eef2fb}
+html,body{width:100%;overflow-x:hidden;background:#eef2fb}
 body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);
   background:radial-gradient(1200px 700px at 6% -4%, #dbe7ff, transparent 55%),
              radial-gradient(1100px 700px at 96% 0%, #ece2ff, transparent 55%),
              radial-gradient(1000px 700px at 2% 102%, #d9f4e6, transparent 55%),
              linear-gradient(160deg,#f2f5ff,#f7f5ff 55%,#effaf3)}
-#board{width:1920px;padding:36px 44px 34px;position:relative}
+#board{width:1920px;padding:36px 44px 34px;position:relative;transform-origin:top left}
 
 /* ── title ── */
 .titlewrap{position:relative;text-align:center;padding:8px 0 4px}
@@ -232,6 +232,17 @@ document.getElementById("plist").innerHTML = PLIST.map(([k,t])=>{
   const b = BI[k];
   return `<div class="prow"><span class="bi" style="background:${b.bg}">${b.t}</span><span class="t">${t}</span></div>`;
 }).join("");
+(function(){
+  var board = document.getElementById('board');
+  function fit(){
+    var s = Math.min(1, window.innerWidth / 1920);
+    board.style.transform = 'scale(' + s + ')';
+    document.body.style.height = (board.offsetHeight * s) + 'px';
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  fit();
+})();
 </script>
 </body>
 </html>
